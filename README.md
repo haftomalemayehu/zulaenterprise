@@ -56,15 +56,15 @@ Primary navigation, in this order on every page:
 - Home `/`
 - Vision `/#vision`, Mission `/#mission`, Values `/#values` (sections of the home page)
 - About Us `/about`
-- What We Do `/solutions` (dropdown): Import & Export `/import-export`, Product Sourcing `/sourcing`, Trade Partnerships `/business-partnerships`
+- What We Do `/what-we-do` (dropdown): Import & Export `/import-export`, Product Sourcing `/product-sourcing`, Trade Partnerships `/trade-partnerships`
 - Why Us? `/why-us`
 - Contact Us `/contact`
 - Jobs `/jobs`
 
 Inner pages carry a breadcrumb (Home › What We Do › page). The footer has Quick Links, What We Do and Contact Us columns.
-`/trade` redirects to `/solutions` (301, `_redirects`). Add a new solution by adding a page with the same layout, then list it in the
+`/trade`, `/solutions`, `/sourcing` and `/business-partnerships` redirect to the current URLs (301, `_redirects`). Add a new solution by adding a page with the same layout, then list it in the
 dropdown, the footer What We Do column, `sitemap.xml` and `PAGES` in `tests/test_site.py`. Partners and Clients sections from the reference site are left out until there is verified content for them.
 
 
 ## Public-facing navigation terminology
-Use **What We Do** in navigation and headings, with **Import & Export**, **Product Sourcing** and **Trade Partnerships** as descriptive categories. Keep legacy URLs (`/solutions`, `/sourcing`, `/business-partnerships`) stable for existing links and SEO. Do not imply that prospective supplier markets, product availability or partnerships are already operational without independent confirmation.
+Use **What We Do** in navigation and headings, with **Import & Export**, **Product Sourcing** and **Trade Partnerships** as descriptive categories. Keep legacy URLs (`/what-we-do`, `/product-sourcing`, `/trade-partnerships`) stable for existing links and SEO. Do not imply that prospective supplier markets, product availability or partnerships are already operational without independent confirmation.
