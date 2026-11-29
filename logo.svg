@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-labelledby="title desc">
-<title id="title">ZULA corporate symbol</title>
-<desc id="desc">Deep navy Z incorporating a globe, crossed by a bright green upward growth arrow</desc>
-<defs><linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#001E5A"/><stop offset="1" stop-color="#00133F"/></linearGradient></defs>
-<!-- Upper stroke and diagonal of Z -->
-<path fill="url(#navy)" d="M223 487 L300 358 Q323 319 370 319 H886 C830 400 753 476 665 539 C591 592 514 630 438 661 L615 474 H333 Q275 475 223 487 Z"/>
-<!-- Lower stroke of Z framing the globe -->
-<path fill="url(#navy)" d="M252 1009 C330 875 493 770 676 683 C598 748 538 802 493 866 H977 L909 970 Q888 1009 848 1009 Z"/>
-<!-- Globe (navy hemisphere with white geographic grid) -->
-<path fill="url(#navy)" d="M559 846 C588 778 633 715 714 668 C807 644 910 710 968 846 Z"/>
-<path fill="none" stroke="#fff" stroke-width="15" d="M540 762 H967 M665 846 C671 777 694 703 731 668 M803 846 C800 776 773 700 731 668 M909 846 C897 778 838 701 752 668"/>
-<!-- Upward-growth arrow sweeping left to upper right -->
-<path fill="#00B43C" d="M220 1009 C182 968 186 918 220 863 C261 796 348 759 481 698 C669 613 812 531 899 399 C920 369 936 329 952 291 L878 277 L1072 198 L1019 379 L993 324 C922 482 824 580 672 674 C563 741 433 797 327 871 C273 909 238 959 220 1009 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 130 1000 940"><title>ZULA selected corporate logo</title><desc>Original ZULA Z symbol with navy globe and rising green arrow, faithfully traced from the selected image.</desc><defs><linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#001E5A"/><stop offset="1" stop-color="#00194A"/></linearGradient></defs><path fill="url(#n)" d="M224,489 280,482 343,478 616,476 440,662 519,625 614,574 680,532 718,504 774,457 810,421 855,368 889,321 360,321 349,323 326,333 308,349Z"/><path fill="url(#n)" d="M980,869 495,871 496,867 561,797 621,737 676,688 518,778 451,820 387,865 351,895 309,937 273,982 254,1013 861,1013 883,1005 903,987Z"/><path fill="url(#n)" d="M627,758 679,758 703,714 726,689 709,720 695,759 781,759 774,733 763,707 752,689 753,687 778,718 797,759 860,759 829,723 802,701 779,688 782,687 802,694 830,710 867,744 878,759 914,760 926,768 894,732 870,712 847,697 807,678 784,671 757,667 736,667 717,672 679,703Z"/><path fill="url(#n)" d="M689,774 679,817 675,849 798,849 795,817 786,773Z"/><path fill="url(#n)" d="M802,773 812,816 816,849 906,849 894,814 871,773Z"/><path fill="url(#n)" d="M674,773 614,773 586,807 563,849 657,849 663,809Z"/><path fill="url(#n)" d="M888,773 908,808 922,849 971,849 955,809 930,773Z"/><path fill="#00B43C" d="M1076,199 883,277 955,293 904,371 854,434 794,495 730,547 673,585 613,619 532,658 418,707 361,736 304,771 263,804 245,822 223,850 205,883 194,922 196,960 205,987 221,1013 227,990 236,970 265,926 319,869 365,831 416,795 477,758 645,671 707,635 775,589 828,546 870,506 920,448 961,389 998,324 1024,379 1051,278Z"/></svg>
