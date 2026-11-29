@@ -123,6 +123,11 @@ class HierarchyTests(unittest.TestCase):
     def test_old_trade_url_redirects(self):
         self.assertIn("/trade /solutions 301", (ROOT / "_redirects").read_text())
 
+class SourcingMarketTests(unittest.TestCase):
+    def test_china_named_as_current_sourcing_market(self):
+        for name in ("import-export.html", "sourcing.html", "solutions.html"):
+            self.assertIn("China", (ROOT / name).read_text(encoding="utf-8"), name)
+
 if __name__ == "__main__":
     unittest.main()
 
