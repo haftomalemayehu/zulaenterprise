@@ -75,7 +75,8 @@ class WebsiteTests(unittest.TestCase):
     def test_reduced_motion(self):
         self.assertIn("prefers-reduced-motion:reduce", self.css)
 
-PAGES = {"index.html": "/", "trade.html": "/trade", "about.html": "/about", "contact.html": "/contact"}
+PAGES = {"index.html": "/", "about.html": "/about", "solutions.html": "/solutions", "import-export.html": "/import-export",
+         "sourcing.html": "/sourcing", "business-partnerships.html": "/business-partnerships", "why-us.html": "/why-us", "contact.html": "/contact"}
 
 class MultiPageTests(unittest.TestCase):
     def test_pages_exist_with_canonical_and_sitemap_entry(self):
@@ -98,8 +99,6 @@ class MultiPageTests(unittest.TestCase):
             self.assertNotIn('href="tel:+2519XX', html)
             self.assertNotRegex(html, r'href="mailto:[^"]*\[')
 
-if __name__ == "__main__":
-    unittest.main()
 
 class PublicContentGovernanceTests(unittest.TestCase):
     def test_no_public_placeholders_or_internal_roadmap(self):
@@ -112,3 +111,17 @@ class PublicContentGovernanceTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         for token in ("Zeal", "Unity", "Loyalty", "Abundance", "Trade. Invest. Grow.", "zula-selected-logo-108.png"):
             self.assertIn(token, html)
+
+class HierarchyTests(unittest.TestCase):
+    """Navigation mirrors the reference structure: Home, About Us, Solutions (dropdown), Why Us?, Contact Us."""
+    def test_primary_navigation_order(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
+            labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
+            self.assertEqual(labels, ["Home", "About Us", "Solutions", "Import &amp; Export", "Sourcing", "Business Partnerships", "Why Us?", "Contact Us"], name)
+    def test_old_trade_url_redirects(self):
+        self.assertIn("/trade /solutions 301", (ROOT / "_redirects").read_text())
+
+if __name__ == "__main__":
+    unittest.main()
