@@ -1,0 +1,55 @@
+# Decap CMS: edits public/content/*.json and uploads to public/uploads through GitHub.
+# Only GitHub users with write access to the repository can sign in and publish.
+backend:
+  name: github
+  repo: haftomalemayehu/zulaenterprise
+  branch: main
+  base_url: https://zulaenterprise.com
+  auth_endpoint: api/auth
+media_folder: public/uploads
+public_folder: /uploads
+site_url: https://zulaenterprise.com
+display_url: https://zulaenterprise.com
+collections:
+  - name: site-content
+    label: Website content
+    files:
+      - name: news
+        label: News & notifications
+        file: public/content/news.json
+        format: json
+        fields:
+          - label: Items
+            name: items
+            widget: list
+            summary: "{{fields.date}} | {{fields.title}}"
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
+              - {label: Summary, name: summary, widget: text}
+      - name: gallery
+        label: Gallery
+        file: public/content/gallery.json
+        format: json
+        fields:
+          - label: Photos
+            name: items
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - {label: Photo, name: image, widget: image}
+              - {label: Caption, name: caption, widget: string, required: false}
+      - name: publications
+        label: Publications & documents
+        file: public/content/publications.json
+        format: json
+        fields:
+          - label: Documents
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false}
+              - {label: Description, name: description, widget: text, required: false}
+              - {label: File (PDF), name: file, widget: file}

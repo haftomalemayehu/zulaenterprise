@@ -76,7 +76,9 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion:reduce", self.css)
 
 PAGES = {"index.html": "/", "about.html": "/about", "what-we-do.html": "/what-we-do", "import-export.html": "/import-export",
-         "product-sourcing.html": "/product-sourcing", "trade-partnerships.html": "/trade-partnerships", "why-us.html": "/why-us", "contact.html": "/contact", "jobs.html": "/jobs"}
+         "product-sourcing.html": "/product-sourcing", "trade-partnerships.html": "/trade-partnerships", "why-us.html": "/why-us", "contact.html": "/contact", "jobs.html": "/jobs",
+         "operations.html": "/operations", "news.html": "/news", "gallery.html": "/gallery", "publications.html": "/publications",
+         "faqs.html": "/faqs", "links.html": "/links", "site-map.html": "/site-map"}
 
 class MultiPageTests(unittest.TestCase):
     def test_pages_exist_with_canonical_and_sitemap_entry(self):
@@ -119,7 +121,7 @@ class HierarchyTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
-            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "Strategic Pillars", "Strategic Objectives", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us", "Jobs"], name)
+            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "Strategic Pillars", "Strategic Objectives", "About Us", "What We Do", "Operations", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "News", "Gallery", "Why Us?", "Contact Us", "Jobs"], name)
     def test_old_trade_url_redirects(self):
         r = (ROOT / "_redirects").read_text()
         for line in ("/trade /what-we-do 301", "/solutions /what-we-do 301", "/sourcing /product-sourcing 301", "/business-partnerships /trade-partnerships 301"):
@@ -158,6 +160,38 @@ class OpenItemsTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             for old in ('href="/solutions"', 'href="/sourcing"', 'href="/business-partnerships"'):
                 self.assertNotIn(old, html, name)
+
+class TermsOfReferenceTests(unittest.TestCase):
+    def test_envisions_targets_exist_on_home(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for anchor in ("vision", "mission", "values", "strategic-pillars", "strategic-objectives"):
+            self.assertIn(f'id="{anchor}"', html, anchor)
+    def test_operations_lists_licences_and_benefit_models(self):
+        html = (ROOT / "operations.html").read_text(encoding="utf-8")
+        for token in ("ICT hardware", "Electrical equipment", "Stationery and paper", "Beans and cereals export",
+                      "Commission model", "Profit-sharing model", "Joint venture model", "Tender sourcing"):
+            self.assertIn(token, html)
+        self.assertNotIn("khat", html.lower())
+    def test_unverifiable_claims_absent(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8").lower()
+            for claim in ("24/7 support", "top players", "regionally recognized", "false positiv", "outstanding record"):
+                self.assertNotIn(claim, html, name)
+    def test_cms_content_files_are_valid(self):
+        import json
+        for kind in ("news", "gallery", "publications"):
+            data = json.loads((ROOT / "content" / f"{kind}.json").read_text())
+            self.assertIsInstance(data.get("items"), list)
+            self.assertIn(f'data-content="{kind}"', (ROOT / f"{kind}.html").read_text(encoding="utf-8"))
+    def test_admin_is_noindexed_and_has_its_own_csp(self):
+        h = (ROOT / "_headers").read_text()
+        self.assertIn("/admin/*", h)
+        self.assertIn("! Content-Security-Policy", h)
+        self.assertIn("Disallow: /admin/", (ROOT / "robots.txt").read_text())
+        self.assertIn("auth_endpoint: api/auth", (ROOT / "admin" / "config.yml").read_text())
+    def test_oauth_functions_present(self):
+        fn = ROOT.parent / "functions" / "api"
+        self.assertTrue((fn / "auth.js").is_file() and (fn / "callback.js").is_file())
 
 if __name__ == "__main__":
     unittest.main()
@@ -201,7 +235,7 @@ class DropdownRenderingTests(unittest.TestCase):
     def test_nav_stylesheet_version_is_consistent(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('/styles.css?v=20261129nav2', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129nav2', html)
+            self.assertIn('/styles.css?v=20261129tor1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129tor1', html)
     def test_dropdown_is_scoped_and_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".header #nav>.dropdown>.dropdown-menu{", css)

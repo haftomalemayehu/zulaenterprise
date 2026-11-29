@@ -205,3 +205,18 @@ footer .footer-grid>div span{color:#b3c2d6}
 .contact-social .social-icon svg{display:block;width:23px;height:23px}
 .contact-social .contact-social-note{margin:15px 0 0;color:#cfdaeb;font-size:.86rem;line-height:1.5}
 @media(max-width:480px){.contact-social-icons{gap:9px}.contact-social .social-icon{width:45px;height:45px}}
+
+/* Terms of Reference pages: FAQs, site map, CMS lists, strategy */
+.faq-list{display:grid;gap:12px;max-width:860px}
+.faq{border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 22px}
+.faq summary{cursor:pointer;font-weight:800;color:var(--navy);padding:18px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--green);font-weight:900}
+.faq[open] summary:after{content:"–"}.faq p{margin:0 0 18px}.faq a,.card p a{color:#087f30;text-decoration:underline;text-underline-offset:3px}
+.plain-list{list-style:none;margin:0;padding:0}.plain-list li{padding:7px 0;border-bottom:1px solid var(--line)}.plain-list a:hover{color:#09873a}
+.sitemap-cols .card{min-height:0}
+.cms-list{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}.cms-empty{grid-column:1/-1;color:var(--muted)}
+.cms-gallery .gallery-item{margin:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
+.gallery-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.gallery-item figcaption{padding:12px 14px;font-size:.88rem;color:var(--muted)}
+.objectives-top{margin-top:56px}.arrow-list.compact li{padding:8px 0;font-size:.9rem}
+@media(max-width:950px){.cms-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.cms-list{grid-template-columns:1fr}}

@@ -68,3 +68,20 @@ dropdown, the footer What We Do column, `sitemap.xml` and `PAGES` in `tests/test
 
 ## Public-facing navigation terminology
 Use **What We Do** in navigation and headings, with **Import & Export**, **Product Sourcing** and **Trade Partnerships** as descriptive categories. Keep legacy URLs (`/what-we-do`, `/product-sourcing`, `/trade-partnerships`) stable for existing links and SEO. Do not imply that prospective supplier markets, product availability or partnerships are already operational without independent confirmation.
+
+## Terms of Reference coverage
+The ToR (Drive: 07 — Partnerships & Communications) is implemented in stages.
+
+Step 1 (static pages): Envisions sections on the home page (`#vision`, `#mission`, `#values`, `#strategic-pillars`, `#strategic-objectives`), `/operations` (licensed business areas, partner support, benefit-sharing models), `/faqs`, `/links`, `/site-map`. Export of khat is deliberately not listed publicly. Unverifiable claims from the ToR overview (track record, 24/7 support team, regional recognition) are not published and a test blocks them.
+
+Step 2 (content management): `/news`, `/gallery` and `/publications` render from `public/content/*.json`. Staff edit them at `/admin` (Decap CMS), which commits to this repo. Only GitHub users with write access to the repo can sign in, so repo collaborators are the user list and GitHub permissions are the privilege levels.
+
+### One-time admin setup
+1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App. Homepage URL `https://zulaenterprise.com`, callback URL `https://zulaenterprise.com/api/callback`.
+2. Cloudflare → Workers & Pages → zulaenterprise (Pages) → Settings → Variables and secrets: add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` (secret) for Production, then redeploy.
+3. Optional extra layer: protect `zulaenterprise.com/admin*` with Cloudflare Access.
+4. Add each editor as a collaborator on the GitHub repo.
+
+Until step 2 is done, `/api/auth` returns 503 and `/admin` cannot sign in; the public site is unaffected.
+
+Step 3 (login for site visitors, messaging, forum, PDF/Excel reports, AI features) is not built. These need a backend and personal-data storage that complies with Ethiopia's Personal Data Protection Proclamation 1321/2024.

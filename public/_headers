@@ -11,3 +11,13 @@
 
 /*.svg
   Cache-Control: public, max-age=604800
+
+/admin/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://unpkg.com; font-src 'self' data: https://unpkg.com; frame-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/content/*
+  Cache-Control: public, max-age=60, must-revalidate
+
