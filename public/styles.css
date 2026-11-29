@@ -196,3 +196,12 @@ footer .footer-grid>div span{color:#b3c2d6}
 .contact-submit-status{margin:0;font-size:.88rem;line-height:1.5;color:#42546b}
 @media(max-width:850px){.contact-form-panel{max-width:680px;margin-top:30px}}
 @media(max-width:480px){.contact-form-field input,.contact-form-field textarea{padding:13px 14px;font-size:1rem}.contact-form-submit{width:100%;justify-self:stretch}}
+
+/* Future official social channels: decorative until verified profiles are available. */
+.contact-social{margin-top:36px;padding-top:25px;border-top:1px solid rgba(255,255,255,.24)}
+.contact-social h3{margin:0 0 16px;color:#fff;font-size:.96rem;font-weight:750}
+.contact-social-icons{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.contact-social .social-icon{display:inline-flex;align-items:center;justify-content:center;width:49px;height:49px;border:1.5px solid rgba(255,255,255,.67);border-radius:50%;color:#fff}
+.contact-social .social-icon svg{display:block;width:23px;height:23px}
+.contact-social .contact-social-note{margin:15px 0 0;color:#cfdaeb;font-size:.86rem;line-height:1.5}
+@media(max-width:480px){.contact-social-icons{gap:9px}.contact-social .social-icon{width:45px;height:45px}}

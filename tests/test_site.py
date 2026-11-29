@@ -201,7 +201,7 @@ class DropdownRenderingTests(unittest.TestCase):
     def test_nav_stylesheet_version_is_consistent(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('/styles.css?v=20261129nav1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129contact2', html)
+            self.assertIn('/styles.css?v=20261129nav1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129social1', html)
     def test_dropdown_is_scoped_and_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".header #nav>.dropdown>.dropdown-menu{", css)
@@ -258,3 +258,13 @@ class ContactFormReadabilityTests(unittest.TestCase):
         self.assertIn('min-height:56px', css)
         self.assertIn('border:2px solid #9aa9bc', css)
         self.assertIn('.contact-form-submit:disabled', css)
+
+class ContactSocialIconsTests(unittest.TestCase):
+    def test_social_icons_are_present_but_not_fake_links(self):
+        html = (ROOT / "contact.html").read_text(encoding="utf-8")
+        self.assertIn('class="contact-social-icons"', html)
+        for channel in ("Facebook", "X", "Instagram", "YouTube", "LinkedIn"):
+            self.assertIn(f'role="img" aria-label="{channel}"', html)
+        self.assertEqual(html.count('class="social-icon"'), 5)
+        self.assertIn('Official social media profiles — Coming Soon', html)
+        self.assertNotIn('class="social-icon" href=', html)
