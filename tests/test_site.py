@@ -40,7 +40,8 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn(href[1:], self.page.ids)
     def test_logo_appears_in_header_hero_footer_and_favicon(self):
         self.assertEqual(sum("logo.svg" in i.get("src", "") for i in self.page.images), 3)
-        self.assertIn('rel="icon" href="logo.svg', self.html)
+        self.assertIn('rel="icon" href="favicon.svg', self.html)
+        ET.parse(ROOT / "favicon.svg")
         for i in self.page.images:
             self.assertTrue((ROOT / i["src"].split("?")[0]).is_file())
         ET.parse(ROOT / "logo.svg")

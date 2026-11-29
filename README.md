@@ -35,3 +35,11 @@ Browse http://localhost:8000.
 8. Configure deployment status alerts and rollback process; validate post-deploy behavior after each main merge.
 
 CI validates structural invariants on pushes and pull requests; it is not a replacement for browser or production checks. No fabricated contact information, tracking scripts, or third-party runtime dependencies are included.
+
+## Additional production assets from site review
+- `404.html`: branded 404 response for unknown paths.
+- `favicon.svg` and `favicon-32.png`: small-size icons; `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: home-screen icons.
+- `og-image.png`: 1200 × 630 social preview.
+- `_headers`: security headers and static asset caching. The policy allows Cloudflare Web Analytics endpoints, but deployment and live headers require verification.
+- Configure and verify a 301 `www.zulaenterprise.com/*` → `https://zulaenterprise.com/$1` in Cloudflare after confirming ownership and DNS.
+- Avoid presenting Cloudflare hosting as verified solely because the code or a PR says deployed.
