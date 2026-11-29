@@ -172,3 +172,23 @@ class WhatWeDoCopyTests(unittest.TestCase):
     def test_existing_urls_are_preserved(self):
         for path in ("/solutions", "/sourcing", "/business-partnerships"):
             self.assertIn(path, (ROOT / "index.html").read_text(encoding="utf-8"))
+
+
+class DropdownRenderingTests(unittest.TestCase):
+    def test_nav_stylesheet_version_is_consistent(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('/styles.css?v=20261129nav1', html)
+    def test_dropdown_is_scoped_and_responsive(self):
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".header #nav>.dropdown>.dropdown-menu{", css)
+        self.assertIn("display:none;position:absolute", css)
+        self.assertIn("@media(max-width:1100px)", css)
+        self.assertIn(".header #nav.open{display:flex}", css)
+        self.assertIn("display:flex;position:static;width:100%", css)
+    def test_dropdown_uses_three_distinct_links(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('class="dropdown-menu"', html)
+            for path in ("/import-export", "/sourcing", "/business-partnerships"):
+                self.assertIn('href="' + path + '"', html)
