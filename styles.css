@@ -100,3 +100,6 @@ footer .footer-grid>div span{color:#b3c2d6}
 @media(max-width:850px){.foundation-values{align-items:flex-start;flex-direction:column;gap:13px}.foundation-value-list{width:100%;gap:12px}}
 @media(max-width:650px){.foundation-section{padding:40px 0}.foundation-cards{grid-template-columns:1fr}.foundation-card{padding:20px}.foundation-value-list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:13px}.about-values .values{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media(max-width:360px){.foundation-value-list{grid-template-columns:1fr}.about-values .values{grid-template-columns:1fr}}
+
+/* Comfortable tap targets for standalone text links */
+.section p > a:only-child{display:inline-block;padding:12px 0;min-height:44px}
