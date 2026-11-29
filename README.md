@@ -5,7 +5,7 @@ Responsive, dependency-free corporate website for **zulaenterprise.com**.
 ## Source status and approvals
 GitHub main is the production source branch. A successful commit or GitHub test does **not** establish that Cloudflare has deployed the corresponding version. The website's strategy and company information remain subject to founders' formal approval.
 
-**Logo:** The website renders the exact selected PNG from ZULA’s Google Drive archive as `zula-selected-logo.png` (original 1254×1254 image; identical Git blob hash `7b802806e185ea9a91b25c59feb871173fb7e445`). Previously traced `zula-selected-logo.png` is no longer used by website pages. Build an optimized vector master only after visual approval.
+**Logo:** The website renders the exact selected PNG from ZULA’s Google Drive archive as `zula-selected-logo.png` (original 1254×1254 image; identical Git blob hash `7b802806e185ea9a91b25c59feb871173fb7e445`). Pages load resized copies made from it (`zula-selected-logo-108.png`, `zula-selected-logo-730.webp`/`.png`, favicons, app icons, `og-image.jpg`), so visitors never download the 1.1MB master. The earlier traced `logo.svg` has been removed. Build an optimized vector master only after visual approval.
 
 ## Run and test locally
 ```sh
@@ -27,7 +27,7 @@ Browse http://localhost:8000.
 ## Production acceptance checklist (requires live access)
 1. Verify Cloudflare Pages project is bound to this GitHub repository and its latest main commit.
 2. Confirm successful deployment, Pages preview URL, apex/www routing and valid HTTPS.
-3. Request homepage, `styles.css`, `script.js`, `logo.svg`, `robots.txt`, `sitemap.xml`; verify HTTP 200 and appropriate content types.
+3. Request homepage, `styles.css`, `script.js`, `zula-selected-logo-108.png`, `robots.txt`, `sitemap.xml`; verify HTTP 200 and appropriate content types.
 4. Compare live logo against the original selected PNG on desktop and mobile. Verify all three images and favicon refresh.
 5. Check keyboard navigation, responsive menus at 320/375/768/1440px, focus indicators and screen-reader labels.
 6. Confirm Cloudflare is serving security headers from `_headers`; test Lighthouse performance, accessibility and SEO.
@@ -38,8 +38,8 @@ CI validates structural invariants on pushes and pull requests; it is not a repl
 
 ## Additional production assets from site review
 - `404.html`: branded 404 response for unknown paths.
-- `favicon.svg` and `favicon-32.png`: small-size icons; `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: home-screen icons.
-- `og-image.png`: 1200 × 630 social preview.
+- `favicon-32.png`: browser tab icon; `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: home-screen icons.
+- `og-image.jpg`: 1200 × 630 social preview built from the approved logo.
 - `_headers`: security headers and static asset caching. The policy allows Cloudflare Web Analytics endpoints, but deployment and live headers require verification.
 - Configure and verify a 301 `www.zulaenterprise.com/*` → `https://zulaenterprise.com/$1` in Cloudflare after confirming ownership and DNS.
 - Avoid presenting Cloudflare hosting as verified solely because the code or a PR says deployed.
