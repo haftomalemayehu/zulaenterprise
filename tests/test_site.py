@@ -109,7 +109,7 @@ class PublicContentGovernanceTests(unittest.TestCase):
                 self.assertNotIn(token, html, filename + ": " + token)
     def test_brand_stays(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        for token in ("Zeal", "Unity", "Loyalty", "Abundance", "Trade. Invest. Grow.", "zula-selected-logo-108.png"):
+        for token in ("Zeal", "Unity", "Loyalty", "Abundance", "Trade • Invest • Grow.", "zula-selected-logo-108.png"):
             self.assertIn(token, html)
 
 class HierarchyTests(unittest.TestCase):
@@ -125,3 +125,25 @@ class HierarchyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FoundationPresentationTests(unittest.TestCase):
+    def test_compact_homepage_foundation(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="foundation"', html)
+        self.assertIn('id="values"', html)
+        self.assertIn("Vision, mission &amp; values.", html)
+        self.assertIn("To become one of Africa's leading holding companies.", html)
+        self.assertIn("To deliver quality products, technology and trading services", html)
+        self.assertNotIn("OUR MOTTO", html)
+        for name in ("Zeal", "Unity", "Loyalty", "Abundance"):
+            self.assertIn(name, html)
+    def test_about_contains_fuller_foundation(self):
+        html = (ROOT / "about.html").read_text(encoding="utf-8")
+        self.assertIn('id="corporate-identity"', html)
+        self.assertIn('class="section dark about-values"', html)
+        self.assertIn('foundation-detail', html)
+    def test_responsive_layout(self):
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('.foundation-cards{display:grid;grid-template-columns:repeat(2', css)
+        self.assertIn('.foundation-cards{grid-template-columns:1fr}', css)
