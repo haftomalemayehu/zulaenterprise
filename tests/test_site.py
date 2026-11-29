@@ -201,7 +201,7 @@ class DropdownRenderingTests(unittest.TestCase):
     def test_nav_stylesheet_version_is_consistent(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('/styles.css?v=20261129nav1', html)
+            self.assertIn('/styles.css?v=20261129nav1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129contact1', html)
     def test_dropdown_is_scoped_and_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".header #nav>.dropdown>.dropdown-menu{", css)
@@ -224,3 +224,17 @@ class BrandWordmarkTests(unittest.TestCase):
             self.assertNotIn("<small>CAPITAL AND TRADING PLC</small>", html, page.name)
             self.assertIn("<small>CAPITAL AND TRADING</small>", html, page.name)
 
+
+class ContactPlaceholdersTests(unittest.TestCase):
+    def test_contact_has_three_explicit_coming_soon_fields(self):
+        html = (ROOT / "contact.html").read_text(encoding="utf-8")
+        for field in ("Location", "Email", "Phone"):
+            self.assertIn(f"<h3>{field}</h3><p>Coming Soon</p>", html)
+        self.assertEqual(html.count("<p>Coming Soon</p>"), 3)
+        self.assertNotIn("<form", html)
+        self.assertNotIn('href="mailto:', html)
+        self.assertNotIn('href="tel:', html)
+    def test_contact_layout_is_responsive(self):
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".contact-layout{display:grid", css)
+        self.assertIn(".contact-layout{grid-template-columns:1fr", css)
