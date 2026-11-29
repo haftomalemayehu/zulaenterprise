@@ -53,16 +53,17 @@ Only verified corporate email, phone, office, founder biography, registration an
 
 ## Site hierarchy (reference: rarastechnologies.com)
 Primary navigation, in this order on every page:
-- Home `/` (dropdown): Vision `/#vision`, Mission `/#mission`, Values `/#values`
-- About Us `/about` (who we are, purpose, company values)
+- Home `/`
+- Vision `/#vision`, Mission `/#mission`, Values `/#values` (sections of the home page)
+- About Us `/about`
 - What We Do `/solutions` (dropdown): Import & Export `/import-export`, Product Sourcing `/sourcing`, Trade Partnerships `/business-partnerships`
 - Why Us? `/why-us`
-- Contact Us `/contact` (header button)
+- Contact Us `/contact`
+- Jobs `/jobs`
 
 Inner pages carry a breadcrumb (Home › What We Do › page). The footer has Quick Links, What We Do and Contact Us columns.
 `/trade` redirects to `/solutions` (301, `_redirects`). Add a new solution by adding a page with the same layout, then list it in the
-dropdown, the footer What We Do column, `sitemap.xml` and `PAGES` in `tests/test_site.py`. Partners, Clients and Jobs sections from the
-reference site are left out until there is verified content for them.
+dropdown, the footer What We Do column, `sitemap.xml` and `PAGES` in `tests/test_site.py`. Partners and Clients sections from the reference site are left out until there is verified content for them.
 
 
 ## Public-facing navigation terminology
