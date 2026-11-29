@@ -171,3 +171,28 @@ footer .footer-grid>div span{color:#b3c2d6}
 @media(max-width:480px){.contact-details{padding:26px 22px}.contact-detail{grid-template-columns:36px minmax(0,1fr);gap:13px}.contact-detail-icon{width:33px;height:33px}}
 
 .contact-details .contact-details-subtitle{font-size:1rem;color:#cfdaeb;margin:-20px 0 30px;line-height:1.5}
+
+/* Contact enquiry fields: high contrast, readable typography, and accessible focus. */
+.contact-form-panel{max-width:600px;margin-top:36px}
+.contact-form-panel h2{font-size:clamp(1.5rem,2.4vw,2rem);color:var(--navy);margin:0 0 8px}
+.contact-form-description{font-size:.98rem;line-height:1.6;color:#42546b;margin:0 0 22px}
+.contact-form{display:grid;gap:19px;max-width:100%}
+.contact-form-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.contact-form-field label{color:var(--navy);font-size:1rem;font-weight:750;letter-spacing:0;line-height:1.4}
+.contact-form-field label span{color:#087f30}
+.contact-form-field input,.contact-form-field textarea{
+  display:block;width:100%;min-width:0;max-width:100%;border:2px solid #9aa9bc;
+  border-radius:6px;background:#fff;color:#122b4b;padding:15px 17px;
+  font:inherit;font-size:1rem;line-height:1.5;box-shadow:none;
+  transition:border-color .15s ease,box-shadow .15s ease
+}
+.contact-form-field input{min-height:56px}
+.contact-form-field textarea{min-height:170px;resize:vertical}
+.contact-form-field input::placeholder,.contact-form-field textarea::placeholder{color:#65758b;opacity:1}
+.contact-form-field input:focus-visible,.contact-form-field textarea:focus-visible{outline:3px solid #a4e9bb;outline-offset:1px;border-color:var(--navy)}
+.contact-form-notice{font-size:.88rem;line-height:1.5;color:#42546b;margin:0}
+.contact-form-submit{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:13px 26px;border:0;border-radius:5px;background:var(--navy);color:#fff;font:inherit;font-size:.98rem;font-weight:750;justify-self:start}
+.contact-form-submit:disabled{cursor:not-allowed;background:#53647a;color:#fff;opacity:1}
+.contact-submit-status{margin:0;font-size:.88rem;line-height:1.5;color:#42546b}
+@media(max-width:850px){.contact-form-panel{max-width:680px;margin-top:30px}}
+@media(max-width:480px){.contact-form-field input,.contact-form-field textarea{padding:13px 14px;font-size:1rem}.contact-form-submit{width:100%;justify-self:stretch}}

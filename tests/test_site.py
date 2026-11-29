@@ -201,7 +201,7 @@ class DropdownRenderingTests(unittest.TestCase):
     def test_nav_stylesheet_version_is_consistent(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('/styles.css?v=20261129nav1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129contact1', html)
+            self.assertIn('/styles.css?v=20261129nav1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129contact2', html)
     def test_dropdown_is_scoped_and_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".header #nav>.dropdown>.dropdown-menu{", css)
@@ -231,10 +231,30 @@ class ContactPlaceholdersTests(unittest.TestCase):
         for field in ("Location", "Email", "Phone"):
             self.assertIn(f"<h3>{field}</h3><p>Coming Soon</p>", html)
         self.assertEqual(html.count("<p>Coming Soon</p>"), 3)
-        self.assertNotIn("<form", html)
+        self.assertIn('<form class="contact-form"', html)
+        for field in ("contact-name", "contact-email", "contact-message"):
+            self.assertIn(f'id="{field}"', html)
+        self.assertIn('type="submit" class="contact-form-submit" disabled', html)
+        self.assertIn("the form is not accepting submissions yet", html)
         self.assertNotIn('href="mailto:', html)
         self.assertNotIn('href="tel:', html)
     def test_contact_layout_is_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".contact-layout{display:grid", css)
         self.assertIn(".contact-layout{grid-template-columns:1fr", css)
+
+class ContactFormReadabilityTests(unittest.TestCase):
+    def test_form_has_real_labels_and_no_live_submission(self):
+        html = (ROOT / "contact.html").read_text(encoding="utf-8")
+        for name in ("name", "email", "message"):
+            self.assertIn(f'for="contact-{name}"', html)
+        self.assertIn('type="email"', html)
+        self.assertIn('autocomplete="name"', html)
+        self.assertNotIn('action="https:', html)
+        self.assertIn('disabled aria-describedby="contact-submit-status"', html)
+    def test_high_contrast_responsive_fields(self):
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('.contact-form-field input,.contact-form-field textarea{', css)
+        self.assertIn('min-height:56px', css)
+        self.assertIn('border:2px solid #9aa9bc', css)
+        self.assertIn('.contact-form-submit:disabled', css)
