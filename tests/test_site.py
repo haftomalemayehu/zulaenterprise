@@ -39,8 +39,11 @@ class WebsiteTests(unittest.TestCase):
             if href.startswith("#"):
                 self.assertIn(href[1:], self.page.ids)
     def test_logo_appears_in_header_hero_footer_and_favicon(self):
-        self.assertEqual(sum("zula-selected-logo.png" in i.get("src", "") for i in self.page.images), 3)
-        self.assertIn('rel="icon" href="zula-selected-logo.png', self.html)
+        # Every logo on the page is a resized copy of the approved master, zula-selected-logo.png.
+        self.assertEqual(sum(i.get("src", "").startswith("zula-selected-logo-") for i in self.page.images), 3)
+        self.assertNotIn('src="zula-selected-logo.png', self.html, "serve resized copies, not the 1.1MB master")
+        self.assertIn('rel="icon" href="favicon-32.png', self.html)
+        self.assertNotIn("logo.svg", self.html)
         for i in self.page.images:
             self.assertTrue((ROOT / i["src"].split("?")[0]).is_file())
         self.assertTrue((ROOT / "zula-selected-logo.png").is_file())
@@ -50,7 +53,7 @@ class WebsiteTests(unittest.TestCase):
             self.assertFalse(src.startswith(("http:", "https:", "//")))
             if src: self.assertTrue((ROOT / src).is_file())
     def test_required_site_files(self):
-        for p in ("index.html", "styles.css", "script.js", "logo.svg", "robots.txt", "sitemap.xml", "_headers"):
+        for p in ("index.html", "styles.css", "script.js", "zula-selected-logo.png", "404.html", "robots.txt", "sitemap.xml", "_headers"):
             self.assertTrue((ROOT / p).is_file(), p)
     def test_domain_consistency(self):
         domain = "https://zulaenterprise.com/"

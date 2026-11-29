@@ -11,3 +11,5 @@
 
 .notfound{font-size:clamp(2.6rem,5vw,4.5rem);color:var(--navy)}
 .contact-list{list-style:none;padding:0;margin:20px 0 0;color:#c7d5e5}.contact-list a{color:#59ed8b}
+.logo-frame picture{display:block;width:100%}.logo-frame img{height:auto}
+footer .brand img{background:#fff;border-radius:8px;padding:4px}
