@@ -55,5 +55,5 @@ The homepage header, hero image, footer, 404 page, browser icon, manifest, and s
 Search the HTML for `data-todo="founders"`. Each placeholder renders as a highlighted, non-clickable label:
 - Phone, email and Telegram handle (header bar, footer, contact page)
 - Office address (footer, about, contact). Bole Sub-City comes from the HM Trading & Technologies bylaw draft.
-- Registered legal name, registration number / TIN, founder names and bios (about page)
+- Registration number / TIN, founder names and bios (about page). The registered legal name is ZULA Capital and Trading PLC.
 When real values arrive, turn phone and email into `tel:` and `mailto:` links.
