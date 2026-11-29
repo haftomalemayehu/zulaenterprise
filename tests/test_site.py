@@ -113,20 +113,21 @@ class PublicContentGovernanceTests(unittest.TestCase):
             self.assertIn(token, html)
 
 class HierarchyTests(unittest.TestCase):
-    """Navigation mirrors the reference structure: Home, About Us, Solutions (dropdown), Why Us?, Contact Us."""
+    """Navigation mirrors the reference structure: Home, About Us, What We Do (dropdown), Why Us?, Contact Us."""
     def test_primary_navigation_order(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
-            self.assertEqual(labels, ["Home", "About Us", "Solutions", "Import &amp; Export", "Sourcing", "Business Partnerships", "Why Us?", "Contact Us"], name)
+            self.assertEqual(labels, ["Home", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us"], name)
     def test_old_trade_url_redirects(self):
         self.assertIn("/trade /solutions 301", (ROOT / "_redirects").read_text())
 
 class SourcingMarketTests(unittest.TestCase):
-    def test_china_named_as_current_sourcing_market(self):
+    def test_china_described_only_as_potential_sourcing_market(self):
         for name in ("import-export.html", "sourcing.html", "solutions.html"):
             self.assertIn("China", (ROOT / name).read_text(encoding="utf-8"), name)
+            self.assertNotIn("We currently source from China", (ROOT / name).read_text(encoding="utf-8"), name)
 
 class PublishBoundaryTests(unittest.TestCase):
     def test_only_site_files_are_published(self):
@@ -159,3 +160,15 @@ class FoundationPresentationTests(unittest.TestCase):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn('.foundation-cards{display:grid;grid-template-columns:repeat(2', css)
         self.assertIn('.foundation-cards{grid-template-columns:1fr}', css)
+
+class WhatWeDoCopyTests(unittest.TestCase):
+    def test_customer_facing_labels_consistent(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn(">What We Do <span", html, name)
+            self.assertIn(">Product Sourcing</a>", html, name)
+            self.assertIn(">Trade Partnerships</a>", html, name)
+            self.assertNotIn("We currently source from China", html, name)
+    def test_existing_urls_are_preserved(self):
+        for path in ("/solutions", "/sourcing", "/business-partnerships"):
+            self.assertIn(path, (ROOT / "index.html").read_text(encoding="utf-8"))
