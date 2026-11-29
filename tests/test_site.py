@@ -40,18 +40,18 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn(href[1:], self.page.ids)
     def test_logo_appears_in_header_hero_footer_and_favicon(self):
         # Every logo on the page is a resized copy of the approved master, zula-selected-logo.png.
-        self.assertEqual(sum(i.get("src", "").startswith("zula-selected-logo-") for i in self.page.images), 3)
+        self.assertEqual(sum(i.get("src", "").lstrip("/").startswith("zula-selected-logo-") for i in self.page.images), 3)
         self.assertNotIn('src="zula-selected-logo.png', self.html, "serve resized copies, not the 1.1MB master")
-        self.assertIn('rel="icon" href="favicon-32.png', self.html)
+        self.assertIn('rel="icon" href="/favicon-32.png', self.html)
         self.assertNotIn("logo.svg", self.html)
         for i in self.page.images:
-            self.assertTrue((ROOT / i["src"].split("?")[0]).is_file())
+            self.assertTrue((ROOT / i["src"].split("?")[0].lstrip("/")).is_file())
         self.assertTrue((ROOT / "zula-selected-logo.png").is_file())
     def test_no_external_scripts(self):
         for script in self.page.scripts:
             src = script.get("src", "")
             self.assertFalse(src.startswith(("http:", "https:", "//")))
-            if src: self.assertTrue((ROOT / src).is_file())
+            if src: self.assertTrue((ROOT / src.lstrip("/")).is_file())
     def test_required_site_files(self):
         for p in ("index.html", "styles.css", "script.js", "zula-selected-logo.png", "404.html", "robots.txt", "sitemap.xml", "_headers"):
             self.assertTrue((ROOT / p).is_file(), p)
@@ -74,6 +74,29 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn(".footer .bottom{flex-direction:column}", self.css)
     def test_reduced_motion(self):
         self.assertIn("prefers-reduced-motion:reduce", self.css)
+
+PAGES = {"index.html": "/", "trade.html": "/trade", "about.html": "/about", "contact.html": "/contact"}
+
+class MultiPageTests(unittest.TestCase):
+    def test_pages_exist_with_canonical_and_sitemap_entry(self):
+        locs = [e.text for e in ET.parse(ROOT / "sitemap.xml").iter() if e.tag.endswith("loc")]
+        for name, path in PAGES.items():
+            html = (ROOT / name).read_text(encoding="utf-8")
+            url = "https://zulaenterprise.com" + path
+            self.assertIn(f'rel="canonical" href="{url}"', html, name)
+            self.assertIn(url, locs, name)
+    def test_internal_links_resolve(self):
+        for name in list(PAGES) + ["404.html"]:
+            page = Elements(); page.feed((ROOT / name).read_text(encoding="utf-8"))
+            for href in page.hrefs:
+                if href.startswith("/") and not href.startswith("//"):
+                    target = href.split("#")[0].split("?")[0].strip("/") or "index"
+                    self.assertTrue((ROOT / (target + ".html")).is_file() or (ROOT / target).is_file(), f"{name}: {href}")
+    def test_placeholders_are_never_links(self):
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            self.assertNotIn('href="tel:+2519XX', html)
+            self.assertNotRegex(html, r'href="mailto:[^"]*\[')
 
 if __name__ == "__main__":
     unittest.main()

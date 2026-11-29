@@ -46,3 +46,14 @@ CI validates structural invariants on pushes and pull requests; it is not a repl
 
 ## Logo consistency
 The homepage header, hero image, footer, 404 page, browser icon, manifest, and social metadata all reference the original approved ZULA PNG. Older icon files are retained for reference but are not linked. Cache-busting query `v=20261129d` is intentional.
+
+## Pages
+- `/` home, `/trade` Trade & Supply (China sourcing, product categories, process), `/about` company, mission, founders, registration, `/contact` phone, Telegram, email, office.
+- Cloudflare Pages serves `trade.html` at `/trade` without the extension.
+
+## Placeholders to replace before launch
+Search the HTML for `data-todo="founders"`. Each placeholder renders as a highlighted, non-clickable label:
+- Phone, email and Telegram handle (header bar, footer, contact page)
+- Office address (footer, about, contact). Bole Sub-City comes from the HM Trading & Technologies bylaw draft.
+- Registered legal name, registration number / TIN, founder names and bios (about page)
+When real values arrive, turn phone and email into `tel:` and `mailto:` links.
