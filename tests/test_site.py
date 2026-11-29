@@ -39,12 +39,11 @@ class WebsiteTests(unittest.TestCase):
             if href.startswith("#"):
                 self.assertIn(href[1:], self.page.ids)
     def test_logo_appears_in_header_hero_footer_and_favicon(self):
-        self.assertEqual(sum("logo.svg" in i.get("src", "") for i in self.page.images), 3)
-        self.assertIn('rel="icon" href="favicon.svg', self.html)
-        ET.parse(ROOT / "favicon.svg")
+        self.assertEqual(sum("zula-selected-logo.png" in i.get("src", "") for i in self.page.images), 3)
+        self.assertIn('rel="icon" href="zula-selected-logo.png', self.html)
         for i in self.page.images:
             self.assertTrue((ROOT / i["src"].split("?")[0]).is_file())
-        ET.parse(ROOT / "logo.svg")
+        self.assertTrue((ROOT / "zula-selected-logo.png").is_file())
     def test_no_external_scripts(self):
         for script in self.page.scripts:
             src = script.get("src", "")
