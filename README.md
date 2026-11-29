@@ -1,6 +1,6 @@
 # ZULA Capital and Trading PLC Corporate Website
 
-A responsive, dependency-free website prototype for the planned domain **zulaenterprises.com**.
+A responsive, dependency-free website prototype for the planned domain **zulaenterprise.com**.
 
 ## Status
 Website code is review-ready, not deployed. The ZULA strategy, values and vision are sourced from founders' working materials; formal approval is pending. The Z-and-globe SVG recreates the selected visual direction but is not a certified vector master.
