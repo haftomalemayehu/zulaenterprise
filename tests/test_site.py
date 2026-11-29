@@ -6,7 +6,7 @@ import re
 import unittest
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "public"
 
 class Elements(HTMLParser):
     def __init__(self):
@@ -127,6 +127,13 @@ class SourcingMarketTests(unittest.TestCase):
     def test_china_named_as_current_sourcing_market(self):
         for name in ("import-export.html", "sourcing.html", "solutions.html"):
             self.assertIn("China", (ROOT / name).read_text(encoding="utf-8"), name)
+
+class PublishBoundaryTests(unittest.TestCase):
+    def test_only_site_files_are_published(self):
+        published = {p.name for p in ROOT.rglob("*") if p.is_file()}
+        for internal in ("README.md", "test_site.py", "validate.yml", ".gitignore"):
+            self.assertNotIn(internal, published)
+        self.assertFalse(any(n.endswith(".pyc") for n in published))
 
 if __name__ == "__main__":
     unittest.main()
