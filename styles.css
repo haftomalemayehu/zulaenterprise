@@ -29,3 +29,19 @@ footer .footer-grid>div span{color:#b3c2d6}
 @media(max-width:950px){.five{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.five,.facts{grid-template-columns:1fr}}
 
+
+/* Compact values strip: preserve brand principles without a full-height section. */
+#values.section{padding:38px 0 42px}
+#values .container{display:grid;grid-template-columns:minmax(185px,1fr) minmax(0,3fr);gap:22px;align-items:center}
+#values .section-top{margin:0}
+#values .section-top .eyebrow{margin-bottom:7px}
+#values .section-top h2{font-size:clamp(1.45rem,2.2vw,2rem);margin:0 0 7px}
+#values .section-top p:not(.eyebrow){font-size:.87rem;margin:0}
+#values .values{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#values .values article{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:9px;align-items:start;border-top:0;border-left:1px solid #54719e;padding:0 0 0 12px}
+#values .values b{font-size:1.85rem;line-height:1}
+#values .values h3{font-size:.98rem;line-height:1.2;margin:2px 0 5px}
+#values .values p{grid-column:2;font-size:.78rem;line-height:1.4;margin:0}
+@media(max-width:1050px){#values .container{grid-template-columns:1fr;gap:18px}#values .values{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){#values.section{padding:30px 0 34px}#values .values{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+@media(max-width:360px){#values .values{grid-template-columns:1fr}}
