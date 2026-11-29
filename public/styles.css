@@ -169,3 +169,5 @@ footer .footer-grid>div span{color:#b3c2d6}
 .contact-detail p{margin:0!important;color:#cfdaeb!important;font-size:1rem;line-height:1.5}
 @media(max-width:850px){.contact-layout{grid-template-columns:1fr;gap:24px}.contact-page{padding:50px 0 60px}.contact-intro{padding:0}.contact-details{max-width:680px}}
 @media(max-width:480px){.contact-details{padding:26px 22px}.contact-detail{grid-template-columns:36px minmax(0,1fr);gap:13px}.contact-detail-icon{width:33px;height:33px}}
+
+.contact-details .contact-details-subtitle{font-size:1rem;color:#cfdaeb;margin:-20px 0 30px;line-height:1.5}
