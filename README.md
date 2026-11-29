@@ -54,7 +54,7 @@ Only verified corporate email, phone, office, founder biography, registration an
 ## Site hierarchy (reference: rarastechnologies.com)
 Primary navigation, in this order on every page:
 - Home `/`
-- Envisions (dropdown): Vision `/#vision`, Mission `/#mission`, Values `/#values` (sections of the home page)
+- Envisions (dropdown): Vision `/#vision`, Mission `/#mission`, Values `/#values`, Strategic Pillars `/#strategic-pillars`, Strategic Objectives `/#strategic-objectives` (the strategic section targets await approved public content)
 - About Us `/about`
 - What We Do `/what-we-do` (dropdown): Import & Export `/import-export`, Product Sourcing `/product-sourcing`, Trade Partnerships `/trade-partnerships`
 - Why Us? `/why-us`
