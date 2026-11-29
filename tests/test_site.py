@@ -119,7 +119,7 @@ class HierarchyTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
-            self.assertEqual(labels, ["Home", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us"], name)
+            self.assertEqual(labels, ["Home", "Vision", "Mission", "Values", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us"], name)
     def test_old_trade_url_redirects(self):
         self.assertIn("/trade /solutions 301", (ROOT / "_redirects").read_text())
 
@@ -135,6 +135,13 @@ class PublishBoundaryTests(unittest.TestCase):
         for internal in ("README.md", "test_site.py", "validate.yml", ".gitignore"):
             self.assertNotIn(internal, published)
         self.assertFalse(any(n.endswith(".pyc") for n in published))
+
+class HomeTabsTests(unittest.TestCase):
+    def test_home_dropdown_targets_exist_on_home(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for anchor in ("vision", "mission", "values"):
+            self.assertIn(f'id="{anchor}"', html)
+            self.assertIn(f'href="/#{anchor}"', html)
 
 if __name__ == "__main__":
     unittest.main()

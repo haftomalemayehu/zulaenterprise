@@ -53,7 +53,7 @@ Only verified corporate email, phone, office, founder biography, registration an
 
 ## Site hierarchy (reference: rarastechnologies.com)
 Primary navigation, in this order on every page:
-- Home `/`
+- Home `/` (dropdown): Vision `/#vision`, Mission `/#mission`, Values `/#values`
 - About Us `/about` (who we are, purpose, company values)
 - What We Do `/solutions` (dropdown): Import & Export `/import-export`, Product Sourcing `/sourcing`, Trade Partnerships `/business-partnerships`
 - Why Us? `/why-us`
