@@ -47,9 +47,20 @@ CI validates structural invariants on pushes and pull requests; it is not a repl
 ## Logo consistency
 The homepage header, hero image, footer, 404 page, browser icon, manifest, and social metadata all reference the original approved ZULA PNG. Older icon files are retained for reference but are not linked. Cache-busting query `v=20261129d` is intentional.
 
-## Pages
-- `/` home, `/trade` Trade & Supply (China sourcing, product categories, process), `/about` company, mission, founders, registration, `/contact` phone, Telegram, email, office.
-- Cloudflare Pages serves `trade.html` at `/trade` without the extension.
 
 ## Public information release controls
 Only verified corporate email, phone, office, founder biography, registration and legally permitted product or service details may be added to public pages. Avoid unverified placeholders in rendered HTML. The detailed business plan, expansion sequencing, risk assessment, capital strategy and governance records remain in restricted ZULA Drive documentation.
+
+## Site hierarchy (reference: rarastechnologies.com)
+Primary navigation, in this order on every page:
+- Home `/`
+- About Us `/about` (who we are, purpose, company values)
+- Solutions `/solutions` (dropdown): Import & Export `/import-export`, Sourcing `/sourcing`, Business Partnerships `/business-partnerships`
+- Why Us? `/why-us`
+- Contact Us `/contact` (header button)
+
+Inner pages carry a breadcrumb (Home › Solutions › page). The footer has Quick Links, Solutions and Contact Us columns.
+`/trade` redirects to `/solutions` (301, `_redirects`). Add a new solution by adding a page with the same layout, then list it in the
+dropdown, the footer Solutions column, `sitemap.xml` and `PAGES` in `tests/test_site.py`. Partners, Clients and Jobs sections from the
+reference site are left out until there is verified content for them.
+
