@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520"><title>ZULA logo symbol</title><desc>Deep navy Z with globe and upward green arrow</desc><path fill="#001E5A" d="M113 117 Q122 99 150 99 H398 L334 176 H173 L132 243 H288 L238 301 H69 Z"/><path fill="#001E5A" d="M266 290 Q291 262 324 262 Q389 262 417 327 H355 Q339 303 313 301 L290 324 H433 L403 417 H87 L149 341 H265 Z"/><path fill="none" stroke="#fff" stroke-width="8" d="M285 327 Q310 267 339 266 Q367 276 383 327 M270 327 H412 M318 327 Q325 291 339 268 M355 327 Q354 292 339 268"/><path fill="none" stroke="#00B43C" stroke-width="34" stroke-linecap="round" d="M69 423 Q138 340 239 291 Q335 239 411 111"/><path fill="#00B43C" d="M385 105 L462 60 L449 154 L419 127 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-labelledby="title desc">
+<title id="title">ZULA corporate symbol</title>
+<desc id="desc">Deep navy Z incorporating a globe, crossed by a bright green upward growth arrow</desc>
+<defs><linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#001E5A"/><stop offset="1" stop-color="#00133F"/></linearGradient></defs>
+<!-- Upper stroke and diagonal of Z -->
+<path fill="url(#navy)" d="M223 487 L300 358 Q323 319 370 319 H886 C830 400 753 476 665 539 C591 592 514 630 438 661 L615 474 H333 Q275 475 223 487 Z"/>
+<!-- Lower stroke of Z framing the globe -->
+<path fill="url(#navy)" d="M252 1009 C330 875 493 770 676 683 C598 748 538 802 493 866 H977 L909 970 Q888 1009 848 1009 Z"/>
+<!-- Globe (navy hemisphere with white geographic grid) -->
+<path fill="url(#navy)" d="M559 846 C588 778 633 715 714 668 C807 644 910 710 968 846 Z"/>
+<path fill="none" stroke="#fff" stroke-width="15" d="M540 762 H967 M665 846 C671 777 694 703 731 668 M803 846 C800 776 773 700 731 668 M909 846 C897 778 838 701 752 668"/>
+<!-- Upward-growth arrow sweeping left to upper right -->
+<path fill="#00B43C" d="M220 1009 C182 968 186 918 220 863 C261 796 348 759 481 698 C669 613 812 531 899 399 C920 369 936 329 952 291 L878 277 L1072 198 L1019 379 L993 324 C922 482 824 580 672 674 C563 741 433 797 327 871 C273 909 238 959 220 1009 Z"/>
+</svg>
