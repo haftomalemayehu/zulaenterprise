@@ -235,7 +235,7 @@ class DropdownRenderingTests(unittest.TestCase):
     def test_nav_stylesheet_version_is_consistent(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('/styles.css?v=20261129tor1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129tor1', html)
+            self.assertIn('/styles.css?v=20261129spacing1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129spacing1', html)
     def test_dropdown_is_scoped_and_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".header #nav>.dropdown>.dropdown-menu{", css)
