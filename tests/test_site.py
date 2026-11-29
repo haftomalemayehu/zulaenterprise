@@ -75,8 +75,8 @@ class WebsiteTests(unittest.TestCase):
     def test_reduced_motion(self):
         self.assertIn("prefers-reduced-motion:reduce", self.css)
 
-PAGES = {"index.html": "/", "about.html": "/about", "solutions.html": "/solutions", "import-export.html": "/import-export",
-         "sourcing.html": "/sourcing", "business-partnerships.html": "/business-partnerships", "why-us.html": "/why-us", "contact.html": "/contact", "jobs.html": "/jobs"}
+PAGES = {"index.html": "/", "about.html": "/about", "what-we-do.html": "/what-we-do", "import-export.html": "/import-export",
+         "product-sourcing.html": "/product-sourcing", "trade-partnerships.html": "/trade-partnerships", "why-us.html": "/why-us", "contact.html": "/contact", "jobs.html": "/jobs"}
 
 class MultiPageTests(unittest.TestCase):
     def test_pages_exist_with_canonical_and_sitemap_entry(self):
@@ -121,11 +121,13 @@ class HierarchyTests(unittest.TestCase):
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
             self.assertEqual(labels, ["Home", "Vision", "Mission", "Values", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us", "Jobs"], name)
     def test_old_trade_url_redirects(self):
-        self.assertIn("/trade /solutions 301", (ROOT / "_redirects").read_text())
+        r = (ROOT / "_redirects").read_text()
+        for line in ("/trade /what-we-do 301", "/solutions /what-we-do 301", "/sourcing /product-sourcing 301", "/business-partnerships /trade-partnerships 301"):
+            self.assertIn(line, r)
 
 class SourcingMarketTests(unittest.TestCase):
     def test_china_described_only_as_potential_sourcing_market(self):
-        for name in ("import-export.html", "sourcing.html", "solutions.html"):
+        for name in ("import-export.html", "product-sourcing.html", "what-we-do.html"):
             self.assertIn("China", (ROOT / name).read_text(encoding="utf-8"), name)
             self.assertNotIn("We currently source from China", (ROOT / name).read_text(encoding="utf-8"), name)
 
@@ -142,6 +144,20 @@ class HomeTabsTests(unittest.TestCase):
         for anchor in ("vision", "mission", "values"):
             self.assertIn(f'id="{anchor}"', html)
             self.assertIn(f'href="/#{anchor}"', html)
+
+class OpenItemsTests(unittest.TestCase):
+    def test_home_has_no_duplicate_commitments_block(self):
+        self.assertNotIn('id="strategy"', (ROOT / "index.html").read_text(encoding="utf-8"))
+    def test_home_description_matches_trade_focus(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        desc = re.search(r'<meta name="description" content="([^"]+)"', html).group(1)
+        self.assertNotIn("investment", desc)
+        self.assertIn("China", desc)
+    def test_old_service_urls_not_linked(self):
+        for name in list(PAGES) + ["404.html"]:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            for old in ('href="/solutions"', 'href="/sourcing"', 'href="/business-partnerships"'):
+                self.assertNotIn(old, html, name)
 
 if __name__ == "__main__":
     unittest.main()
@@ -177,7 +193,7 @@ class WhatWeDoCopyTests(unittest.TestCase):
             self.assertIn(">Trade Partnerships</a>", html, name)
             self.assertNotIn("We currently source from China", html, name)
     def test_existing_urls_are_preserved(self):
-        for path in ("/solutions", "/sourcing", "/business-partnerships"):
+        for path in ("/what-we-do", "/product-sourcing", "/trade-partnerships"):
             self.assertIn(path, (ROOT / "index.html").read_text(encoding="utf-8"))
 
 
@@ -197,7 +213,7 @@ class DropdownRenderingTests(unittest.TestCase):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('class="dropdown-menu"', html)
-            for path in ("/import-export", "/sourcing", "/business-partnerships"):
+            for path in ("/import-export", "/product-sourcing", "/trade-partnerships"):
                 self.assertIn('href="' + path + '"', html)
 
 
