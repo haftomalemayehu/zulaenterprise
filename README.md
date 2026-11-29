@@ -51,9 +51,5 @@ The homepage header, hero image, footer, 404 page, browser icon, manifest, and s
 - `/` home, `/trade` Trade & Supply (China sourcing, product categories, process), `/about` company, mission, founders, registration, `/contact` phone, Telegram, email, office.
 - Cloudflare Pages serves `trade.html` at `/trade` without the extension.
 
-## Placeholders to replace before launch
-Search the HTML for `data-todo="founders"`. Each placeholder renders as a highlighted, non-clickable label:
-- Phone, email and Telegram handle (header bar, footer, contact page)
-- Office address (footer, about, contact). Bole Sub-City comes from the HM Trading & Technologies bylaw draft.
-- Registration number / TIN, founder names and bios (about page). The registered legal name is ZULA Capital and Trading PLC.
-When real values arrive, turn phone and email into `tel:` and `mailto:` links.
+## Public information release controls
+Only verified corporate email, phone, office, founder biography, registration and legally permitted product or service details may be added to public pages. Avoid unverified placeholders in rendered HTML. The detailed business plan, expansion sequencing, risk assessment, capital strategy and governance records remain in restricted ZULA Drive documentation.
