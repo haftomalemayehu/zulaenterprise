@@ -100,3 +100,15 @@ class MultiPageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class PublicContentGovernanceTests(unittest.TestCase):
+    def test_no_public_placeholders_or_internal_roadmap(self):
+        banned = ("data-todo=", "info@[domain-to-confirm]", "+251 9XX", "[Woreda", "[telegram-to-confirm]", "STRATEGIC OPPORTUNITY", "Mining &amp; resources", "Construction &amp; real estate", "Profits from trade fund")
+        for filename in PAGES:
+            html = (ROOT / filename).read_text(encoding="utf-8")
+            for token in banned:
+                self.assertNotIn(token, html, filename + ": " + token)
+    def test_brand_stays(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for token in ("Zeal", "Unity", "Loyalty", "Abundance", "Trade. Invest. Grow.", "zula-selected-logo-108.png"):
+            self.assertIn(token, html)
