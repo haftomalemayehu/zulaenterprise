@@ -119,7 +119,7 @@ class HierarchyTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
-            self.assertEqual(labels, ["Home", "Vision", "Mission", "Values", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us", "Jobs"], name)
+            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us", "Jobs"], name)
     def test_old_trade_url_redirects(self):
         r = (ROOT / "_redirects").read_text()
         for line in ("/trade /what-we-do 301", "/solutions /what-we-do 301", "/sourcing /product-sourcing 301", "/business-partnerships /trade-partnerships 301"):
@@ -201,7 +201,7 @@ class DropdownRenderingTests(unittest.TestCase):
     def test_nav_stylesheet_version_is_consistent(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('/styles.css?v=20261129nav1', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129social1', html)
+            self.assertIn('/styles.css?v=20261129nav2', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261129nav2', html)
     def test_dropdown_is_scoped_and_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".header #nav>.dropdown>.dropdown-menu{", css)
