@@ -1,0 +1,76 @@
+"""Static checks for the ZULA one-page site, no third-party packages required."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+import re
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class Elements(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.hrefs = []
+        self.images = []
+        self.meta = []
+        self.scripts = []
+        self.buttons = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"): self.ids.append(a["id"])
+        if tag == "a": self.hrefs.append(a.get("href", ""))
+        if tag == "img": self.images.append(a)
+        if tag == "meta": self.meta.append(a)
+        if tag == "script": self.scripts.append(a)
+        if tag == "button": self.buttons.append(a)
+
+class WebsiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        cls.page = Elements()
+        cls.page.feed(cls.html)
+    def test_navigation_targets_exist(self):
+        self.assertEqual(len(self.page.ids), len(set(self.page.ids)))
+        for href in self.page.hrefs:
+            if href.startswith("#"):
+                self.assertIn(href[1:], self.page.ids)
+    def test_logo_appears_in_header_hero_footer_and_favicon(self):
+        self.assertEqual(sum("logo.svg" in i.get("src", "") for i in self.page.images), 3)
+        self.assertIn('rel="icon" href="logo.svg', self.html)
+        for i in self.page.images:
+            self.assertTrue((ROOT / i["src"].split("?")[0]).is_file())
+        ET.parse(ROOT / "logo.svg")
+    def test_no_external_scripts(self):
+        for script in self.page.scripts:
+            src = script.get("src", "")
+            self.assertFalse(src.startswith(("http:", "https:", "//")))
+            if src: self.assertTrue((ROOT / src).is_file())
+    def test_required_site_files(self):
+        for p in ("index.html", "styles.css", "script.js", "logo.svg", "robots.txt", "sitemap.xml", "_headers"):
+            self.assertTrue((ROOT / p).is_file(), p)
+    def test_domain_consistency(self):
+        domain = "https://zulaenterprise.com/"
+        self.assertIn('rel="canonical" href="' + domain, self.html)
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        self.assertIn(domain, [e.text for e in sitemap.iter() if e.tag.endswith("loc")])
+        self.assertIn(domain + "sitemap.xml", (ROOT / "robots.txt").read_text())
+    def test_navigation_toggle_accessible(self):
+        self.assertIn('aria-controls="nav"', self.html)
+        self.assertIn('aria-expanded="false"', self.html)
+        self.assertTrue(self.page.buttons)
+    def test_security_headers(self):
+        h = (ROOT / "_headers").read_text()
+        for header in ("Content-Security-Policy:", "X-Content-Type-Options:", "Referrer-Policy:", "Permissions-Policy:"):
+            self.assertIn(header, h)
+    def test_mobile_footer_rule(self):
+        self.assertIn("footer .bottom{flex-direction:column}", self.css)
+        self.assertNotIn(".footer .bottom{flex-direction:column}", self.css)
+    def test_reduced_motion(self):
+        self.assertIn("prefers-reduced-motion:reduce", self.css)
+
+if __name__ == "__main__":
+    unittest.main()
