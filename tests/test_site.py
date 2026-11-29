@@ -109,7 +109,7 @@ class PublicContentGovernanceTests(unittest.TestCase):
                 self.assertNotIn(token, html, filename + ": " + token)
     def test_brand_stays(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        for token in ("Zeal", "Unity", "Loyalty", "Abundance", "Trade. Invest. Grow.", "zula-selected-logo-108.png"):
+        for token in ("Zeal", "Unity", "Loyalty", "Abundance", "Trade • Invest • Grow.", "zula-selected-logo-108.png"):
             self.assertIn(token, html)
 
 class HierarchyTests(unittest.TestCase):
