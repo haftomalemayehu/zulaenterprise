@@ -5,7 +5,7 @@ Responsive, dependency-free corporate website for **zulaenterprise.com**.
 ## Source status and approvals
 GitHub main is the production source branch. A successful commit or GitHub test does **not** establish that Cloudflare has deployed the corresponding version. The website's strategy and company information remain subject to founders' formal approval.
 
-**Logo:** The website currently renders `logo.svg`, a vector trace of the selected artwork, not the exact PNG saved in ZULA's Google Drive. The approved PNG is the visual reference. Complete pixel-level design QA and replace the vector with an approved production master when available.
+**Logo:** The website renders the exact selected PNG from ZULA’s Google Drive archive as `zula-selected-logo.png` (original 1254×1254 image; identical Git blob hash `7b802806e185ea9a91b25c59feb871173fb7e445`). Previously traced `zula-selected-logo.png` is no longer used by website pages. Build an optimized vector master only after visual approval.
 
 ## Run and test locally
 ```sh
@@ -43,3 +43,6 @@ CI validates structural invariants on pushes and pull requests; it is not a repl
 - `_headers`: security headers and static asset caching. The policy allows Cloudflare Web Analytics endpoints, but deployment and live headers require verification.
 - Configure and verify a 301 `www.zulaenterprise.com/*` → `https://zulaenterprise.com/$1` in Cloudflare after confirming ownership and DNS.
 - Avoid presenting Cloudflare hosting as verified solely because the code or a PR says deployed.
+
+## Logo consistency
+The homepage header, hero image, footer, 404 page, browser icon, manifest, and social metadata all reference the original approved ZULA PNG. Older icon files are retained for reference but are not linked. Cache-busting query `v=20261129d` is intentional.
