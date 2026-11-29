@@ -15,9 +15,8 @@
 footer .brand img{background:#fff;border-radius:8px;padding:4px}
 
 /* Multi-page additions */
-.topbar{background:var(--deep);color:#c7d5e5;font-size:.78rem}.topbar-inner{display:flex;gap:26px;justify-content:flex-end;padding:7px 0}
 .placeholder{background:#fff3cd;color:#5c4600;border-radius:3px;padding:0 5px;font-weight:700}
-.topbar .placeholder,footer .placeholder,.dark .placeholder{background:#ffe08a33;color:#ffe08a}
+footer .placeholder,.dark .placeholder{background:#ffe08a33;color:#ffe08a}
 nav a[aria-current=page]:not(.nav-cta){color:#09873a;text-decoration:underline;text-underline-offset:6px}
 .page-hero{background:linear-gradient(110deg,#001e5a,#03132e);color:#fff;padding:90px 0 80px}
 .page-hero h1{font-size:clamp(2.8rem,5.4vw,5rem);margin:0 0 22px}.page-hero h1 em{font-style:normal;color:#54ec84}.page-hero .eyebrow{color:#59ed8b}
@@ -28,5 +27,5 @@ nav a[aria-current=page]:not(.nav-cta){color:#09873a;text-decoration:underline;t
 .contact-cards .card{min-height:0}.contact-cards h3{font-size:1.2rem;margin-top:20px}.office{margin-top:24px}
 footer .footer-grid>div span{color:#b3c2d6}
 @media(max-width:950px){.five{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.topbar-loc{display:none}.topbar-inner{justify-content:flex-start;gap:16px;flex-wrap:wrap}.five,.facts{grid-template-columns:1fr}}
-.topbar{line-height:1.4}@media(max-width:760px){.topbar-inner{gap:2px 16px;padding:6px 0}}
+@media(max-width:760px){.five,.facts{grid-template-columns:1fr}}
+
