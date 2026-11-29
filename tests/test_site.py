@@ -119,7 +119,7 @@ class HierarchyTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
-            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us", "Jobs"], name)
+            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "Strategic Pillars", "Strategic Objectives", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us", "Jobs"], name)
     def test_old_trade_url_redirects(self):
         r = (ROOT / "_redirects").read_text()
         for line in ("/trade /what-we-do 301", "/solutions /what-we-do 301", "/sourcing /product-sourcing 301", "/business-partnerships /trade-partnerships 301"):
