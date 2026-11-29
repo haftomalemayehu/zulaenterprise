@@ -76,7 +76,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion:reduce", self.css)
 
 PAGES = {"index.html": "/", "about.html": "/about", "solutions.html": "/solutions", "import-export.html": "/import-export",
-         "sourcing.html": "/sourcing", "business-partnerships.html": "/business-partnerships", "why-us.html": "/why-us", "contact.html": "/contact"}
+         "sourcing.html": "/sourcing", "business-partnerships.html": "/business-partnerships", "why-us.html": "/why-us", "contact.html": "/contact", "jobs.html": "/jobs"}
 
 class MultiPageTests(unittest.TestCase):
     def test_pages_exist_with_canonical_and_sitemap_entry(self):
@@ -119,7 +119,7 @@ class HierarchyTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
-            self.assertEqual(labels, ["Home", "Vision", "Mission", "Values", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us"], name)
+            self.assertEqual(labels, ["Home", "Vision", "Mission", "Values", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Contact Us", "Jobs"], name)
     def test_old_trade_url_redirects(self):
         self.assertIn("/trade /solutions 301", (ROOT / "_redirects").read_text())
 
