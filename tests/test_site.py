@@ -199,3 +199,12 @@ class DropdownRenderingTests(unittest.TestCase):
             self.assertIn('class="dropdown-menu"', html)
             for path in ("/import-export", "/sourcing", "/business-partnerships"):
                 self.assertIn('href="' + path + '"', html)
+
+
+class BrandWordmarkTests(unittest.TestCase):
+    def test_visible_brand_omits_plc(self):
+        for page in ROOT.glob("*.html"):
+            html = page.read_text(encoding="utf-8")
+            self.assertNotIn("<small>CAPITAL AND TRADING PLC</small>", html, page.name)
+            self.assertIn("<small>CAPITAL AND TRADING</small>", html, page.name)
+
