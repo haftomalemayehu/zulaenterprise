@@ -3,5 +3,11 @@
 @media(max-width:760px){.container{width:calc(100% - 34px)}.header-inner{height:73px}.menu{display:block}nav{display:none;position:absolute;top:73px;left:0;right:0;background:#fff;padding:12px 20px 24px;box-shadow:0 12px 18px #00205a17;flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:10px}.hero-grid{grid-template-columns:1fr;padding:65px 0 80px;min-height:unset}.hero-logo{min-height:280px}.logo-frame{width:250px}.section{padding:70px 0}.about-grid,.three,.sectors,.contact{grid-template-columns:1fr}.contact{display:block}.values{grid-template-columns:repeat(2,1fr)}footer .footer-grid{grid-template-columns:1fr 1fr}footer .footer-grid>div:first-child{grid-column:1/-1}footer .bottom{flex-direction:column}}
 @media(max-width:460px){h1{font-size:3rem}.values{grid-template-columns:1fr}.buttons .button{width:100%}.figures{flex-direction:column}footer .footer-grid{grid-template-columns:1fr}footer .footer-grid>div:first-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button:hover{transform:none}}
+
+/* Maintain clear focus cues on dark backgrounds and avoid motion for reduced-motion preferences. */
+.hero a:focus-visible,.dark a:focus-visible,.contact a:focus-visible,footer a:focus-visible{outline-color:#83ffaf}
+@media(max-width:760px){nav a:focus-visible{outline-offset:2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 .notfound{font-size:clamp(2.6rem,5vw,4.5rem);color:var(--navy)}
 .contact-list{list-style:none;padding:0;margin:20px 0 0;color:#c7d5e5}.contact-list a{color:#59ed8b}

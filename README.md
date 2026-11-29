@@ -1,34 +1,45 @@
 # ZULA Capital and Trading PLC Corporate Website
 
-A responsive, dependency-free website prototype for the planned domain **zulaenterprise.com**.
+Responsive, dependency-free corporate website for **zulaenterprise.com**.
 
-## Status
-Deployed on Cloudflare Pages at zulaenterprise.com. The ZULA strategy, values and vision are sourced from founders' working materials; formal approval is pending. The Z-and-globe SVG recreates the selected visual direction but is not a certified vector master.
+## Source status and approvals
+GitHub main is the production source branch. A successful commit or GitHub test does **not** establish that Cloudflare has deployed the corresponding version. The website's strategy and company information remain subject to founders' formal approval.
 
-## Local preview
-Run: `python3 -m http.server 8000` then open `http://localhost:8000`.
+**Logo:** The website currently renders `logo.svg`, a vector trace of the selected artwork, not the exact PNG saved in ZULA's Google Drive. The approved PNG is the visual reference. Complete pixel-level design QA and replace the vector with an approved production master when available.
 
-## Hosting
-For Cloudflare Pages, use the repository root as the output directory with no build command. Connect the custom domain only after it has been registered and verified. No automatic deployment is configured here.
+## Run and test locally
+```sh
+python3 -m http.server 8000
+# In another terminal:
+python3 -m unittest discover -s tests -v
+```
+Browse http://localhost:8000.
 
-## Files
-- `404.html`: served by Cloudflare Pages with status 404 for unknown paths.
-- `favicon.svg`, `favicon-32.png`: small-size icon (simplified globe) for browser tabs.
-- `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: home-screen and app icons.
-- `og-image.png`: 1200x630 link preview for WhatsApp, Telegram, LinkedIn and others.
-- `_headers`: security headers (including HSTS) and asset caching. The CSP allows Cloudflare Web Analytics only.
+## Cloudflare Pages deployment
+- Repository: `haftomalemayehu/zulaenterprise`
+- Production branch: `main`
+- Framework preset: None
+- Build command: empty
+- Output directory: `.` (repository root)
+- Custom domain: `zulaenterprise.com`, with `www.zulaenterprise.com` redirected to canonical hostname after DNS verification
+- Do not replace unrelated DNS records. Confirm domain ownership and the specific Cloudflare project before changes.
 
-## Dashboard settings (not in this repo)
-- Redirect `www.zulaenterprise.com/*` to `https://zulaenterprise.com/$1` with a 301 (Cloudflare Rules > Redirect Rules). The canonical URL, sitemap and robots.txt all use the bare domain.
-- Keep "Always Use HTTPS" on.
+## Production acceptance checklist (requires live access)
+1. Verify Cloudflare Pages project is bound to this GitHub repository and its latest main commit.
+2. Confirm successful deployment, Pages preview URL, apex/www routing and valid HTTPS.
+3. Request homepage, `styles.css`, `script.js`, `logo.svg`, `robots.txt`, `sitemap.xml`; verify HTTP 200 and appropriate content types.
+4. Compare live logo against the original selected PNG on desktop and mobile. Verify all three images and favicon refresh.
+5. Check keyboard navigation, responsive menus at 320/375/768/1440px, focus indicators and screen-reader labels.
+6. Confirm Cloudflare is serving security headers from `_headers`; test Lighthouse performance, accessibility and SEO.
+7. Add verified corporate contact channel and complete approvals before presenting site as finalized.
+8. Configure deployment status alerts and rollback process; validate post-deploy behavior after each main merge.
 
-## Prelaunch checklist
-- Verify domain ownership and trademark/brand clearance.
-- Obtain sign-off on company wording, activities, governance and legal disclosures.
-- Replace prototype SVG with approved production vector artwork and small-size variants.
-- Add verified corporate contact details and approved communication channel.
-- Test accessibility, mobile browsers, security headers and search appearance.
-- Configure DNS, HTTPS, deployment access and monitoring.
-- Consider bilingual English/Amharic publishing and Tigrinya later.
+CI validates structural invariants on pushes and pull requests; it is not a replacement for browser or production checks. No fabricated contact information, tracking scripts, or third-party runtime dependencies are included.
 
-No fake email addresses, customer claims, tracked scripts, cookies or external dependencies are used.
+## Additional production assets from site review
+- `404.html`: branded 404 response for unknown paths.
+- `favicon.svg` and `favicon-32.png`: small-size icons; `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: home-screen icons.
+- `og-image.png`: 1200 × 630 social preview.
+- `_headers`: security headers and static asset caching. The policy allows Cloudflare Web Analytics endpoints, but deployment and live headers require verification.
+- Configure and verify a 301 `www.zulaenterprise.com/*` → `https://zulaenterprise.com/$1` in Cloudflare after confirming ownership and DNS.
+- Avoid presenting Cloudflare hosting as verified solely because the code or a PR says deployed.
