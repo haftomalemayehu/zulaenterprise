@@ -262,3 +262,6 @@ footer .footer-grid>div span{color:#b3c2d6}
 .contact-social .contact-social-note{margin:12px 0 0;color:#bac6e0;font-size:.78rem}
 @media(max-width:850px){.contact-layout.container{grid-template-columns:1fr}.contact-intro{padding:56px 24px 48px}.contact-details{min-height:0;padding:52px 24px 58px}}
 @media(max-width:480px){.contact-intro{padding:48px 20px 42px}.contact-form{gap:14px}.contact-form-field textarea{min-height:170px;height:170px}.contact-form-submit{width:100%;min-width:0}.contact-details{padding:44px 20px 48px}.contact-detail{grid-template-columns:38px minmax(0,1fr);gap:14px}.contact-detail-icon{width:34px;height:34px}.contact-social-icons{gap:9px}.contact-social .social-icon{width:43px;height:43px}}
+
+/* Keep the homepage foundation and strategy sections visually connected. */
+.foundation-section + .section.soft{padding-top:36px}
