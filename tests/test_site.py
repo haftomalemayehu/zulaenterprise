@@ -121,7 +121,7 @@ class HierarchyTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
-            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "Strategic Pillars", "Strategic Objectives", "About Us", "What We Do", "Operations", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "News", "Gallery", "Why Us?", "Contact Us", "Jobs"], name)
+            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "Strategic Pillars", "Strategic Objectives", "About Us", "Contact Us", "News", "Operations", "Gallery", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Jobs"], name)
     def test_old_trade_url_redirects(self):
         r = (ROOT / "_redirects").read_text()
         for line in ("/trade /what-we-do 301", "/solutions /what-we-do 301", "/sourcing /product-sourcing 301", "/business-partnerships /trade-partnerships 301"):
@@ -192,6 +192,22 @@ class TermsOfReferenceTests(unittest.TestCase):
     def test_oauth_functions_present(self):
         fn = ROOT.parent / "functions" / "api"
         self.assertTrue((fn / "auth.js").is_file() and (fn / "callback.js").is_file())
+
+class TorQuickEditsTests(unittest.TestCase):
+    def test_tor_menu_order_comes_first(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
+        nav = re.sub(r'<div class="dropdown-menu">.*?</div>', "", nav, flags=re.S)
+        top = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r"<a [^>]*>.*?</a>", nav)]
+        self.assertEqual(top[:7], ["Home", "Envisions", "About Us", "Contact Us", "News", "Operations", "Gallery"])
+    def test_welcome_overview_and_contact_fields(self):
+        self.assertIn('id="welcome"', (ROOT / "index.html").read_text(encoding="utf-8"))
+        about = (ROOT / "about.html").read_text(encoding="utf-8")
+        for anchor in ("company-overview", "approach", "rationale"):
+            self.assertIn(f'id="{anchor}"', about)
+        contact = (ROOT / "contact.html").read_text(encoding="utf-8")
+        for field in ("Location", "Email", "Phone", "Fax", "P.O. Box", "Branch offices"):
+            self.assertIn(f"<h3>{field}</h3>", contact)
 
 if __name__ == "__main__":
     unittest.main()
@@ -264,7 +280,7 @@ class ContactPlaceholdersTests(unittest.TestCase):
         html = (ROOT / "contact.html").read_text(encoding="utf-8")
         for field in ("Location", "Email", "Phone"):
             self.assertIn(f"<h3>{field}</h3><p>Coming Soon</p>", html)
-        self.assertEqual(html.count("<p>Coming Soon</p>"), 3)
+        self.assertEqual(html.count("<p>Coming Soon</p>"), 6)  # Location, Email, Phone + ToR: Fax, P.O. Box, Branch offices
         self.assertIn('<form class="contact-form"', html)
         for field in ("contact-name", "contact-email", "contact-message"):
             self.assertIn(f'id="{field}"', html)
