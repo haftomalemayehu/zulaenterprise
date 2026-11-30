@@ -265,3 +265,43 @@ footer .footer-grid>div span{color:#b3c2d6}
 
 /* Keep the homepage foundation and strategy sections visually connected. */
 .foundation-section + .section.soft{padding-top:36px}
+
+/* Sitewide spacing pass (final): tighter sections, natural card heights, smaller internal gaps. */
+.section{padding:44px 0}
+.section-top{margin-bottom:20px}
+.section-top p:not(.eyebrow){margin:0}
+h2{font-size:clamp(2rem,3.3vw,3.1rem);margin:0 0 14px}
+.large{font-size:1.1rem;line-height:1.7}
+.hero-grid{min-height:560px;padding:64px 0;gap:28px}
+.page-hero{padding:56px 0 44px}
+.page-hero h1{margin-bottom:16px}
+.about-grid{gap:44px}
+.vision{padding:30px 32px}
+.cards{gap:16px}
+.card{min-height:0;padding:24px}
+.card h3{margin:14px 0 8px}
+.card p{margin:0}
+.sector{min-height:0;padding:24px}
+.solution{gap:28px;padding:30px}
+.solutions-list{gap:18px}
+.objectives-top{margin-top:36px}
+.arrow-list.compact li{padding:6px 0}
+.contact{padding:44px 48px;gap:32px}
+.faq summary{padding:15px 0}
+footer{padding:48px 0 22px}
+footer .footer-grid{gap:32px}
+footer .bottom{margin-top:32px;padding-top:18px}
+#welcome{padding:36px 0 8px}
+#welcome .section-top{margin-bottom:0;max-width:820px}
+@media(max-width:760px){
+  .section{padding:34px 0}
+  .hero-grid{padding:48px 0 56px}
+  .hero-logo{min-height:220px}
+  .page-hero{padding:44px 0 34px}
+  .card,.sector{padding:20px}
+  .contact{padding:30px 24px}
+  .vision{padding:24px}
+  #welcome{padding:28px 0 0}
+  footer{padding:40px 0 20px}
+}
+.section.contact-page{padding:0}
