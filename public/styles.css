@@ -224,3 +224,41 @@ footer .footer-grid>div span{color:#b3c2d6}
 
 /* Shorter interior headers on phones keep the content in view sooner. */
 @media(max-width:760px){.page-hero{padding:52px 0 42px}}
+
+
+
+/* Contact page: split-panel layout based on the supplied reference. */
+.contact-page{padding:0;background:#fff}
+.contact-layout.container{width:100%;max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+.contact-intro{position:relative;isolation:isolate;overflow:hidden;padding:clamp(58px,8vw,100px) clamp(24px,5.8vw,72px) 38px}
+.contact-intro:before{content:"";position:absolute;z-index:-1;inset:16% -5% -7% 0;pointer-events:none;opacity:.78;background-image:radial-gradient(circle,rgba(0,30,90,.12) 1.65px,transparent 2px);background-size:11px 11px;-webkit-mask-image:radial-gradient(ellipse 82% 62% at 38% 58%,#000 20%,transparent 76%);mask-image:radial-gradient(ellipse 82% 62% at 38% 58%,#000 20%,transparent 76%)}
+.contact-intro h1{font-size:clamp(2.1rem,3.3vw,2.65rem);letter-spacing:-.025em;color:var(--navy);margin:0 0 13px}
+.contact-intro .contact-lead{max-width:500px;font-size:1rem;line-height:1.65;color:#5d6068;margin:0}
+.contact-form-panel{max-width:none;margin:34px 0 0}
+.contact-form-panel h2,.contact-form-description{display:none}
+.contact-form{gap:17px}
+.contact-form-field{gap:0}
+.contact-form-field .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.contact-form-field input,.contact-form-field textarea{border:1px solid #d6d6d6;border-radius:0;background:#fff;color:#3f4247;padding:14px 18px;font-size:.88rem;line-height:1.5;box-shadow:none}
+.contact-form-field input{min-height:50px}
+.contact-form-field textarea{min-height:188px;height:188px;resize:vertical}
+.contact-form-field input::placeholder,.contact-form-field textarea::placeholder{color:#62656b;opacity:1;text-transform:uppercase;font-size:.8rem}
+.contact-form-notice{font-size:.78rem;line-height:1.45;color:#60646b;margin:0}
+.contact-form-submit{min-height:50px;min-width:230px;padding:13px 25px;border:0;border-radius:0;background:#d00000;color:#fff;font-size:.84rem;letter-spacing:.09em;text-transform:uppercase;justify-self:start}
+.contact-form-submit:disabled{cursor:not-allowed;background:#d00000;color:#fff;opacity:.72}
+.contact-submit-status{font-size:.78rem;line-height:1.45;color:#60646b}
+.contact-details{background:var(--navy);color:#fff;border-radius:0;padding:clamp(58px,8vw,100px) clamp(28px,6vw,74px);min-height:720px}
+.contact-details h2{max-width:420px;font-size:clamp(2rem,3.1vw,2.55rem);line-height:1.18;letter-spacing:-.025em;margin:0}
+.contact-details .contact-details-subtitle{font-size:1rem;color:#f0f3ff;margin:14px 0 38px;line-height:1.5}
+.contact-detail{grid-template-columns:46px minmax(0,1fr);gap:18px;align-items:start;margin-top:26px}
+.contact-detail-icon{width:40px;height:40px;color:#f3f5ff}
+.contact-detail h3{font-size:.95rem;letter-spacing:.08em;margin:2px 0 7px;color:#fff}
+.contact-detail p{color:#bac6e0!important;font-size:.93rem;line-height:1.55}
+.contact-social{margin-top:42px;padding:0;border:0}
+.contact-social h3{margin:0 0 15px;color:#fff;font-size:.94rem}
+.contact-social-icons{gap:12px}
+.contact-social .social-icon{width:45px;height:45px;border:1px solid rgba(255,255,255,.45);color:#fff}
+.contact-social .social-icon svg{width:20px;height:20px}
+.contact-social .contact-social-note{margin:12px 0 0;color:#bac6e0;font-size:.78rem}
+@media(max-width:850px){.contact-layout.container{grid-template-columns:1fr}.contact-intro{padding:56px 24px 48px}.contact-details{min-height:0;padding:52px 24px 58px}}
+@media(max-width:480px){.contact-intro{padding:48px 20px 42px}.contact-form{gap:14px}.contact-form-field textarea{min-height:170px;height:170px}.contact-form-submit{width:100%;min-width:0}.contact-details{padding:44px 20px 48px}.contact-detail{grid-template-columns:38px minmax(0,1fr);gap:14px}.contact-detail-icon{width:34px;height:34px}.contact-social-icons{gap:9px}.contact-social .social-icon{width:43px;height:43px}}
