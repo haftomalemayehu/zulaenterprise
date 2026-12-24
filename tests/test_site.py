@@ -209,6 +209,20 @@ class TorQuickEditsTests(unittest.TestCase):
         for field in ("Location", "Email", "Phone", "Fax", "P.O. Box", "Branch offices"):
             self.assertIn(f"<h3>{field}</h3>", contact)
 
+class CopyPolishTests(unittest.TestCase):
+    def test_contact_disclaimer_not_repeated_sitewide(self):
+        pages = [n for n in PAGES if n != "contact.html"]
+        hits = [n for n in pages if "published after verification" in (ROOT / n).read_text(encoding="utf-8")]
+        self.assertEqual(hits, [])
+    def test_service_pages_point_to_licensed_areas(self):
+        for name in ("import-export.html", "product-sourcing.html", "trade-partnerships.html"):
+            html = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('href="/operations#licences"', html, name)
+            self.assertNotIn("No public catalogue", html, name)
+    def test_keyword_titles(self):
+        self.assertIn("<title>Import and Export in Ethiopia | ZULA</title>", (ROOT / "import-export.html").read_text(encoding="utf-8"))
+        self.assertIn("Product Sourcing in Ethiopia", (ROOT / "index.html").read_text(encoding="utf-8"))
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -220,7 +234,7 @@ class FoundationPresentationTests(unittest.TestCase):
         self.assertIn('id="values"', html)
         self.assertIn("Vision, mission &amp; values.", html)
         self.assertIn("To become one of Africa's leading holding companies.", html)
-        self.assertIn("To deliver quality products, technology and trading services", html)
+        self.assertIn("To deliver quality products, technology, and trading services", html)
         self.assertNotIn("OUR MOTTO", html)
         for name in ("Zeal", "Unity", "Loyalty", "Abundance"):
             self.assertIn(name, html)
