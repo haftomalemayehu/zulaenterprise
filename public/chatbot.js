@@ -2,7 +2,7 @@
   if (location.pathname.startsWith("/admin") || document.getElementById("zula-chat")) return;
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/chatbot.css?v=2";
+  css.href = "/chatbot.css?v=3";
   document.head.append(css);
 
   const element = (tag, className, text) => {
@@ -59,7 +59,13 @@
   form.append(label, input, send);
   const notice = element("p", "zula-chat-notice", "Questions are sent to Cloudflare to answer. Optional AI may process questions. Do not share sensitive information.");
   panel.append(header, log, suggestions, form, notice);
-  root.append(panel, toggle);
+  root.append(panel);
+  const jobsLink = document.querySelector('.header #nav > a[href="/jobs"]');
+  if (jobsLink) {
+    jobsLink.after(toggle);
+  } else {
+    root.append(toggle);
+  }
   document.body.append(root);
 
   let topic = null;
@@ -67,7 +73,19 @@
   function show(open) {
     panel.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
-    if (open) input.focus(); else toggle.focus();
+    if (open) {
+      const nav = document.getElementById("nav");
+      const menu = document.querySelector(".menu");
+      if (matchMedia("(max-width: 1100px)").matches && nav?.classList.contains("open")) {
+        nav.classList.remove("open");
+        menu?.setAttribute("aria-expanded", "false");
+      }
+      input.focus();
+    } else if (toggle.getClientRects().length) {
+      toggle.focus();
+    } else {
+      document.querySelector(".menu")?.focus();
+    }
   }
   toggle.addEventListener("click", () => show(panel.hidden));
   close.addEventListener("click", () => show(false));
