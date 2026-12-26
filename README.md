@@ -9,7 +9,7 @@ GitHub main is the production source branch. A successful commit or GitHub test 
 
 ## Run and test locally
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory public
 # In another terminal:
 python3 -m unittest discover -s tests -v
 ```
@@ -20,7 +20,7 @@ Browse http://localhost:8000.
 - Production branch: `main`
 - Framework preset: None
 - Build command: empty
-- Output directory: `.` (repository root)
+- Output directory: `public`
 - Custom domain: `zulaenterprise.com`, with `www.zulaenterprise.com` redirected to canonical hostname after DNS verification
 - Do not replace unrelated DNS records. Confirm domain ownership and the specific Cloudflare project before changes.
 
@@ -84,4 +84,8 @@ Step 2 (content management): `/news`, `/gallery` and `/publications` render from
 
 Until step 2 is done, `/api/auth` returns 503 and `/admin` cannot sign in; the public site is unaffected.
 
-Step 3 (login for site visitors, messaging, forum, PDF/Excel reports, AI features) is not built. These need a backend and personal-data storage that complies with Ethiopia's Personal Data Protection Proclamation 1321/2024.
+## Website assistant
+
+The public ZULA Help widget answers questions from a curated catalog through a Pages Function. Optional Workers AI topic classification is disabled by default. See [chatbot setup](docs/CHATBOT.md) for configuration and privacy considerations.
+
+Visitor accounts, messaging, forums and PDF/Excel reports remain unimplemented. Future personal-data features require review against Ethiopia's Personal Data Protection Proclamation 1321/2024.
