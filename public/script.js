@@ -3,7 +3,7 @@ const menu=document.querySelector('.menu');const nav=document.getElementById('na
 // Load the public help widget on all public pages.
 if (!location.pathname.startsWith("/admin")) {
   const chatScript = document.createElement("script");
-  chatScript.src = "/chatbot.js?v=1";
+  chatScript.src = "/chatbot.js?v=2";
   chatScript.defer = true;
   document.head.append(chatScript);
 }
