@@ -2,7 +2,7 @@
   if (location.pathname.startsWith("/admin") || document.getElementById("zula-chat")) return;
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/chatbot.css?v=1";
+  css.href = "/chatbot.css?v=2";
   document.head.append(css);
 
   const element = (tag, className, text) => {
@@ -13,7 +13,13 @@
   };
   const root = element("div", "zula-chat");
   root.id = "zula-chat";
-  const toggle = element("button", "zula-chat-toggle", "ZULA Help");
+  const toggle = element("button", "zula-chat-toggle");
+  const logo = element("img", "zula-chat-logo");
+  logo.src = "/zula-selected-logo-108.png";
+  logo.alt = "";
+  logo.width = 32;
+  logo.height = 32;
+  toggle.append(logo, element("span", "", "ZULA Help"));
   toggle.type = "button";
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", "zula-chat-panel");

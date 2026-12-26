@@ -4,7 +4,7 @@
 .zula-chat button{cursor:pointer}
 .zula-chat button:focus-visible,.zula-chat input:focus-visible,.zula-chat a:focus-visible{outline:3px solid #168342;outline-offset:3px}
 .zula-chat-toggle,.zula-chat-send{background:#001e5a;color:white;border:0;border-radius:24px;padding:12px 19px;font-weight:700}
-.zula-chat-toggle{display:block;margin-left:auto;box-shadow:0 3px 16px #001e5a45;border:2px solid #00b43c}
+.zula-chat-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;padding:6px 14px 6px 7px;box-shadow:0 3px 16px #001e5a45;border:2px solid #00b43c}
 .zula-chat-panel{width:min(380px,calc(100vw - 40px));max-height:calc(100dvh - 100px);display:flex;flex-direction:column;background:#fff;border:1px solid #c4d0dd;border-radius:14px;box-shadow:0 8px 30px #001e5a40;overflow:hidden;margin-bottom:12px}
 .zula-chat-header{display:flex;align-items:center;justify-content:space-between;background:#001e5a;color:white;padding:12px 16px;gap:12px}
 .zula-chat-close{border:1px solid #a4b8d3;background:transparent;color:white;border-radius:6px;padding:5px 10px}
@@ -26,3 +26,5 @@
 .zula-chat-send:disabled{opacity:.65;cursor:wait}
 .zula-chat-notice{margin:0;padding:0 12px 12px;color:#455970;font-size:.72rem;line-height:1.4}
 @media(max-width:480px){.zula-chat{right:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom))}.zula-chat-panel{width:calc(100vw - 24px);max-height:calc(100dvh - 84px)}.zula-chat-input{font-size:16px}}
+
+.zula-chat-logo{display:block;width:32px;height:32px;object-fit:contain;background:#fff;border-radius:50%}
