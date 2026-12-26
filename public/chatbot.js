@@ -1,8 +1,10 @@
 (() => {
   if (location.pathname.startsWith("/admin") || document.getElementById("zula-chat")) return;
+  const toggle = document.getElementById("zula-help-trigger");
+  if (!toggle) return;
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/chatbot.css?v=3";
+  css.href = "/chatbot.css?v=4";
   document.head.append(css);
 
   const element = (tag, className, text) => {
@@ -13,14 +15,6 @@
   };
   const root = element("div", "zula-chat");
   root.id = "zula-chat";
-  const toggle = element("button", "zula-chat-toggle");
-  const logo = element("img", "zula-chat-logo");
-  logo.src = "/zula-selected-logo-108.png";
-  logo.alt = "";
-  logo.width = 32;
-  logo.height = 32;
-  toggle.append(logo, element("span", "", "ZULA Help"));
-  toggle.type = "button";
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", "zula-chat-panel");
   const panel = element("section", "zula-chat-panel");
@@ -60,12 +54,6 @@
   const notice = element("p", "zula-chat-notice", "Questions are sent to Cloudflare to answer. Optional AI may process questions. Do not share sensitive information.");
   panel.append(header, log, suggestions, form, notice);
   root.append(panel);
-  const jobsLink = document.querySelector('.header #nav > a[href="/jobs"]');
-  if (jobsLink) {
-    jobsLink.after(toggle);
-  } else {
-    root.append(toggle);
-  }
   document.body.append(root);
 
   let topic = null;
@@ -87,7 +75,7 @@
       document.querySelector(".menu")?.focus();
     }
   }
-  toggle.addEventListener("click", () => show(panel.hidden));
+  toggle.addEventListener("click", event => { event.preventDefault(); show(panel.hidden); });
   close.addEventListener("click", () => show(false));
   root.addEventListener("keydown", event => {
     if (event.key === "Escape" && !panel.hidden) { event.preventDefault(); show(false); }
