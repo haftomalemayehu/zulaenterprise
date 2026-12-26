@@ -28,3 +28,10 @@
 @media(max-width:480px){.zula-chat{right:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom))}.zula-chat-panel{width:calc(100vw - 24px);max-height:calc(100dvh - 84px)}.zula-chat-input{font-size:16px}}
 
 .zula-chat-logo{display:block;width:32px;height:32px;object-fit:contain;background:#fff;border-radius:50%}
+
+/* Header placement beside Jobs. */
+.header #nav .zula-chat-toggle{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:0;padding:5px 9px;background:transparent;color:var(--navy,#001e5a);border:1px solid #b9d6c3;border-radius:6px;box-shadow:none;font-size:.85rem;font-weight:700;cursor:pointer}
+.header #nav .zula-chat-toggle:hover,.header #nav .zula-chat-toggle[aria-expanded="true"]{background:#e8f7ed;border-color:#09873a;color:#07652d}
+.header #nav .zula-chat-toggle:focus-visible{outline:3px solid #168342;outline-offset:3px}
+.header #nav .zula-chat-logo{width:22px;height:22px}
+@media(max-width:1100px){.header #nav .zula-chat-toggle{align-self:flex-start;padding:9px 10px}}
