@@ -1,0 +1,5 @@
+/* Shared wording on Home and About, with compact cards for the homepage. */
+.foundation-values{flex-direction:column;align-items:stretch;gap:16px;padding:20px 24px}
+.foundation-value-list>div{display:block;white-space:normal;border-top:1px solid #54719e;padding-top:12px}
+.foundation-value-list h4{font-size:1rem;margin:6px 0}
+.foundation-value-list p,.foundation-values-title>p:not(.eyebrow){font-size:.88rem;line-height:1.5;color:#c0d2e7;margin:0}
