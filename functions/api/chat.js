@@ -33,7 +33,7 @@ const topics = {
   quote: {
     label: "Request a quotation",
     answer: "For a quotation, review the Contact Us page for the latest official channels. Online message submission is currently unavailable. ZULA confirms pricing and terms case by case.",
-    links: [["Contact Us", "/contact"], ["Product Sourcing", "/product-sourcing"]],
+    links: [["Request a quotation", "/contact#quotation"], ["Product Sourcing", "/product-sourcing"]],
     terms: [/\bquot(e|es|ation|ations|ing)\b/i, /\bpricing\b/i, /\bprice list\b/i, /\bcost estimate\b/i]
   },
   contact: {
@@ -50,7 +50,7 @@ const topics = {
   },
   identity: {
     label: "Vision, mission and values",
-    answer: "ZULA's aspiration is to become one of Africa's leading holding companies. Its values are Zeal, Unity, Loyalty and Abundance. The homepage explains its mission and strategic pillars.",
+    answer: "ZULA aspires to become one of Africa’s leading Ethiopia rooted holding companies through responsible trade and sustainable investment. Its mission connects Ethiopian buyers with quality products and sourcing opportunities through trade, technology and collaboration. Its values are Zeal, Unity, Loyalty and Abundance.",
     links: [["Vision", "/#vision"], ["Mission", "/#mission"], ["Values", "/#values"]],
     terms: [/\bvision\b/i, /\bmission\b/i, /\bvalues?\b/i, /\bstrateg(y|ic)\b/i]
   }
