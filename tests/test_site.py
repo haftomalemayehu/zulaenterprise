@@ -257,7 +257,7 @@ class FoundationPresentationTests(unittest.TestCase):
         for name in ("Zeal", "Unity", "Loyalty", "Abundance"):
             self.assertIn(name, html)
         about = (ROOT / "about.html").read_text(encoding="utf-8")
-        for wording in ("Our name stands for four principles.", "Energy and commitment in pursuit of meaningful goals.", "Collaboration and shared progress.", "Trust and dependable relationships.", "Creating opportunities for enduring prosperity."):
+        for wording in ("Our name reflects four principles that guide how we work.", "Energy and commitment in pursuit of meaningful goals.", "Collaboration and shared progress.", "Trust and dependable relationships.", "Creating opportunities for enduring prosperity."):
             self.assertIn(wording, html)
             self.assertIn(wording, about)
     def test_about_contains_fuller_foundation(self):
