@@ -312,3 +312,78 @@ footer .bottom{margin-top:32px;padding-top:18px}
 .header #nav .zula-chat-toggle:focus-visible{outline:3px solid #168342;outline-offset:3px}
 .header #nav .zula-chat-logo{display:block;width:30px;height:30px;object-fit:contain;background:#fff;border-radius:50%}
 @media(max-width:1100px){.header #nav .zula-chat-toggle{align-self:flex-start;padding:9px 10px}}
+
+/* ZULA brand accents across public pages. Green marks actions and highlights.
+   Navy and neutral surfaces remain the main backgrounds. */
+:root {
+  --green-ink: #087a32;
+  --green-bright: #59ed8b;
+  --green-wash: #eaf7ee;
+}
+.header { border-bottom-color: #cce8d4; }
+.header #nav a[aria-current="page"]:not(.nav-cta) {
+  color: var(--green-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--green-ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.header #nav a:hover { color: var(--green-ink); }
+.dropdown-menu { border-top: 3px solid var(--green); }
+.dropdown-menu a:hover, .dropdown-menu a:focus-visible {
+  background: var(--green-wash);
+  color: var(--green-ink);
+}
+.hero, .page-hero {
+  background-color: var(--navy);
+}
+.page-hero {
+  background: radial-gradient(ellipse at 90% 10%, #174c45 0%, transparent 35%),
+    linear-gradient(110deg, var(--navy), var(--deep));
+  border-bottom: 4px solid var(--green);
+}
+.eyebrow, .solution .label, .card span { color: var(--green-ink); }
+.hero .eyebrow, .page-hero .eyebrow, .dark .eyebrow, .contact .eyebrow {
+  color: var(--green-bright);
+}
+.button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--deep);
+}
+.button.primary:hover, .button.primary:focus-visible {
+  background: #24ce59;
+  border-color: #24ce59;
+  color: var(--deep);
+}
+.button.secondary-dark:hover, .button.secondary-dark:focus-visible {
+  background: var(--green-wash);
+  border-color: var(--green-ink);
+  color: var(--green-ink);
+}
+.card, .foundation-card { border-top-color: var(--green); }
+.solution { border-left-color: var(--green); }
+.vision, .strip { border-color: var(--green); }
+.contact-form-submit:not(:disabled) {
+  background: var(--green);
+  color: var(--deep);
+}
+.contact-form-field input:focus-visible, .contact-form-field textarea:focus-visible {
+  outline: 2px solid var(--green-ink);
+  outline-offset: 2px;
+}
+footer .footer-grid strong { color: var(--green-bright); }
+footer { border-top: 3px solid var(--green); }
+footer a:hover { color: var(--green-bright); }
+
+.section a:not(.button):not(.brand):not(.zula-chat-toggle) {
+  color: var(--green-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dark a:not(.button), .contact a:not(.button) { color: var(--green-bright) !important; }
+.contact-form-submit:disabled {
+  background: #dce7df;
+  color: #405448;
+  opacity: 1;
+}
