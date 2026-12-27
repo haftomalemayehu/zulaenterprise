@@ -53,13 +53,17 @@ Only verified corporate email, phone, office, founder biography, registration an
 
 ## Site hierarchy (reference: rarastechnologies.com)
 Primary navigation, in this order on every page:
-- Home `/`
-- Envisions (dropdown): Vision `/#vision`, Mission `/#mission`, Values `/#values`, Strategic Pillars `/#strategic-pillars`, Strategic Objectives `/#strategic-objectives` (the strategic section targets await approved public content)
-- About Us `/about`
-- What We Do `/what-we-do` (dropdown): Import & Export `/import-export`, Product Sourcing `/product-sourcing`, Trade Partnerships `/trade-partnerships`
-- Why Us? `/why-us`
-- Contact Us `/contact`
-- Jobs `/jobs`
+- Home
+- Envisions (Vision, Mission, Values, Strategic Pillars, Strategic Objectives)
+- About Us
+- What We Do (Import & Export, Product Sourcing, Trade Partnerships)
+- Operations
+- Why Us?
+- News
+- Gallery
+- ZULA Help Desk
+
+Contact Us and Jobs are available in the footer. 
 
 Inner pages carry a breadcrumb (Home › What We Do › page). The footer has Quick Links, What We Do and Contact Us columns.
 `/trade`, `/solutions`, `/sourcing` and `/business-partnerships` redirect to the current URLs (301, `_redirects`). Add a new solution by adding a page with the same layout, then list it in the
@@ -86,6 +90,6 @@ Until step 2 is done, `/api/auth` returns 503 and `/admin` cannot sign in; the p
 
 ## Website assistant
 
-The public ZULA Help widget answers questions from a curated catalog through a Pages Function. Optional Workers AI topic classification is disabled by default. See [chatbot setup](docs/CHATBOT.md) for configuration and privacy considerations.
+The public ZULA Help Desk widget answers questions from a curated catalog through a Pages Function. Optional Workers AI topic classification is disabled by default. See [chatbot setup](docs/CHATBOT.md) for configuration and privacy considerations.
 
 Visitor accounts, messaging, forums and PDF/Excel reports remain unimplemented. Future personal-data features require review against Ethiopia's Personal Data Protection Proclamation 1321/2024.

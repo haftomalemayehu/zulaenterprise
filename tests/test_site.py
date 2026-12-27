@@ -51,7 +51,7 @@ class WebsiteTests(unittest.TestCase):
         for script in self.page.scripts:
             src = script.get("src", "")
             self.assertFalse(src.startswith(("http:", "https:", "//")))
-            if src: self.assertTrue((ROOT / src.lstrip("/")).is_file())
+            if src: self.assertTrue((ROOT / src.split("?")[0].lstrip("/")).is_file())
     def test_required_site_files(self):
         for p in ("index.html", "styles.css", "script.js", "zula-selected-logo.png", "404.html", "robots.txt", "sitemap.xml", "_headers"):
             self.assertTrue((ROOT / p).is_file(), p)
@@ -121,7 +121,7 @@ class HierarchyTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
             labels = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r'<a [^>]*>(.*?)</a>', nav)]
-            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "Strategic Pillars", "Strategic Objectives", "About Us", "Contact Us", "News", "Operations", "Gallery", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Why Us?", "Jobs"], name)
+            self.assertEqual(labels, ["Home", "Envisions", "Vision", "Mission", "Values", "Strategic Pillars", "Strategic Objectives", "About Us", "What We Do", "Import &amp; Export", "Product Sourcing", "Trade Partnerships", "Operations", "Why Us?", "News", "Gallery", "ZULA Help Desk"], name)
     def test_old_trade_url_redirects(self):
         r = (ROOT / "_redirects").read_text()
         for line in ("/trade /what-we-do 301", "/solutions /what-we-do 301", "/sourcing /product-sourcing 301", "/business-partnerships /trade-partnerships 301"):
@@ -217,7 +217,7 @@ class TorQuickEditsTests(unittest.TestCase):
         nav = re.search(r'<nav id="nav".*?</nav>', html, re.S).group(0)
         nav = re.sub(r'<div class="dropdown-menu">.*?</div>', "", nav, flags=re.S)
         top = [re.sub(r"<[^>]+>|▾", "", m).strip() for m in re.findall(r"<a [^>]*>.*?</a>", nav)]
-        self.assertEqual(top[:7], ["Home", "Envisions", "About Us", "Contact Us", "News", "Operations", "Gallery"])
+        self.assertEqual(top[:7], ["Home", "Envisions", "About Us", "What We Do", "Operations", "Why Us?", "News"])
     def test_welcome_overview_and_contact_fields(self):
         self.assertIn('id="welcome"', (ROOT / "index.html").read_text(encoding="utf-8"))
         about = (ROOT / "about.html").read_text(encoding="utf-8")
@@ -283,7 +283,7 @@ class DropdownRenderingTests(unittest.TestCase):
     def test_nav_stylesheet_version_is_consistent(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('/styles.css?v=20261130spacing3', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261130spacing3', html)
+            self.assertIn('/styles.css?v=20261226avatar5', html) if name != 'contact.html' else self.assertIn('/styles.css?v=20261226avatar5', html)
     def test_dropdown_is_scoped_and_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".header #nav>.dropdown>.dropdown-menu{", css)
