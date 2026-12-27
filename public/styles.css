@@ -312,3 +312,9 @@ footer .bottom{margin-top:32px;padding-top:18px}
 .header #nav .zula-chat-toggle:focus-visible{outline:3px solid #168342;outline-offset:3px}
 .header #nav .zula-chat-logo{display:block;width:30px;height:30px;object-fit:contain;background:#fff;border-radius:50%}
 @media(max-width:1100px){.header #nav .zula-chat-toggle{align-self:flex-start;padding:9px 10px}}
+
+/* Keep the homepage headline on two lines when the desktop grid has room. */
+@media (min-width: 851px) {
+  .hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.8rem); }
+  .hero-headline-line { white-space: nowrap; }
+}
