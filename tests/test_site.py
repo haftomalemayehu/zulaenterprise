@@ -166,12 +166,30 @@ class TermsOfReferenceTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         for anchor in ("vision", "mission", "values", "strategic-pillars", "strategic-objectives"):
             self.assertIn(f'id="{anchor}"', html, anchor)
-    def test_operations_lists_licences_and_benefit_models(self):
+    def test_unverified_licences_and_partner_models_are_withheld(self):
         html = (ROOT / "operations.html").read_text(encoding="utf-8")
-        for token in ("ICT hardware", "Electrical equipment", "Stationery and paper", "Beans and cereals export",
-                      "Commission model", "Profit-sharing model", "Joint venture model", "Tender sourcing"):
-            self.assertIn(token, html)
+        self.assertIn("after the relevant certificates and current licence status have been verified", html)
+        self.assertNotIn('id="benefit-sharing"', html)
+        for token in ("ICT hardware", "Electrical equipment", "Telecom services",
+                      "Stationery and paper", "Finishing and water works", "Commission and brokerage",
+                      "Beans and cereals export", "Other trade and consulting"):
+            self.assertNotIn(token, html)
         self.assertNotIn("khat", html.lower())
+
+    def test_unverified_claims_do_not_leak_to_public_pages_or_help_desk(self):
+        forbidden = ("trusted international suppliers", "what we are licensed to do",
+                     "our licensed import areas", "business areas we are licensed for",
+                     "commission model", "profit-sharing model", "joint venture model",
+                     "we work with partners through commission", "/operations#benefit-sharing")
+        for name in PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8").lower()
+            for claim in forbidden:
+                self.assertNotIn(claim, html, name)
+        chat = (ROOT.parent / "functions" / "api" / "chat.js").read_text(encoding="utf-8")
+        self.assertNotIn("including ICT hardware", chat)
+        self.assertNotIn("includes commission, profit sharing", chat)
+        self.assertNotIn("/operations#benefit-sharing", chat)
+        self.assertIn("after the relevant certificates and current licence status have been verified", chat)
     def test_unverifiable_claims_absent(self):
         for name in PAGES:
             html = (ROOT / name).read_text(encoding="utf-8").lower()
@@ -214,10 +232,10 @@ class CopyPolishTests(unittest.TestCase):
         pages = [n for n in PAGES if n != "contact.html"]
         hits = [n for n in pages if "published after verification" in (ROOT / n).read_text(encoding="utf-8")]
         self.assertEqual(hits, [])
-    def test_service_pages_point_to_licensed_areas(self):
+    def test_service_pages_point_to_operating_approach(self):
         for name in ("import-export.html", "product-sourcing.html", "trade-partnerships.html"):
             html = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('href="/operations#licences"', html, name)
+            self.assertIn('href="/operations">operating approach</a>', html, name)
             self.assertNotIn("No public catalogue", html, name)
     def test_keyword_titles(self):
         self.assertIn("<title>Import and Export in Ethiopia | ZULA</title>", (ROOT / "import-export.html").read_text(encoding="utf-8"))

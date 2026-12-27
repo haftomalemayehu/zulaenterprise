@@ -72,7 +72,7 @@ Use **What We Do** in navigation and headings, with **Import & Export**, **Produ
 ## Terms of Reference coverage
 The ToR (Drive: 07 — Partnerships & Communications) is implemented in stages.
 
-Step 1 (static pages): Envisions sections on the home page (`#vision`, `#mission`, `#values`, `#strategic-pillars`, `#strategic-objectives`), `/operations` (licensed business areas, partner support, benefit-sharing models), `/faqs`, `/links`, `/site-map`. Export of khat is deliberately not listed publicly. Unverifiable claims from the ToR overview (track record, 24/7 support team, regional recognition) are not published and a test blocks them.
+Step 1 (static pages): Envisions sections on the home page (`#vision`, `#mission`, `#values`, `#strategic-pillars`, `#strategic-objectives`), `/operations` (operating approach and prospective partnership development; specific licence areas and benefit-sharing models withheld pending verification and legal review), `/faqs`, `/links`, `/site-map`. Export of khat is deliberately not listed publicly. Unverifiable claims from the ToR overview (track record, 24/7 support team, regional recognition) are not published and a test blocks them.
 
 Step 2 (content management): `/news`, `/gallery` and `/publications` render from `public/content/*.json`. Staff edit them at `/admin` (Decap CMS), which commits to this repo. Only GitHub users with write access to the repo can sign in, so repo collaborators are the user list and GitHub permissions are the privilege levels.
 

@@ -20,14 +20,14 @@ const topics = {
   },
   licensing: {
     label: "Business areas",
-    answer: "The Operations page lists the business areas described by ZULA, including ICT hardware, electrical equipment, telecom services, stationery, commission and brokerage, and export of beans and cereals. Check that page for the full scope.",
-    links: [["Operations and licences", "/operations#licences"]],
+    answer: "Specific licensed activities will be published only after the relevant certificates and current licence status have been verified. See the Operations page for ZULA's current public business scope.",
+    links: [["Operations", "/operations"]],
     terms: [/\blicen[cs](e|es|ed|ing)\b/i, /\bpermitted\b/i, /\bbusiness areas?\b/i, /\bbeans\b/i, /\bcereals\b/i]
   },
   partnerships: {
     label: "Partnerships",
-    answer: "ZULA welcomes enquiries about trade partnerships. Its published approach includes commission, profit sharing and joint venture models, subject to agreement.",
-    links: [["Trade Partnerships", "/trade-partnerships"], ["Operations", "/operations#benefit-sharing"], ["Contact Us", "/contact"]],
+    answer: "ZULA is exploring prospective trade partnerships. Specific arrangements are not currently published.",
+    links: [["Trade Partnerships", "/trade-partnerships"], ["Contact Us", "/contact"]],
     terms: [/\bpartner(s|ship|ships|ing)?\b/i, /\bjoint venture\b/i, /\bprofit.sharing\b/i, /\bcommission\b/i]
   },
   quote: {

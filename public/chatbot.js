@@ -86,8 +86,7 @@
     if (event.key === "Escape" && !panel.hidden) { event.preventDefault(); show(false); }
   });
   const allowedLinks = new Set([
-    "/about", "/what-we-do", "/import-export", "/operations", "/operations#licences",
-    "/operations#benefit-sharing", "/product-sourcing", "/trade-partnerships",
+    "/about", "/what-we-do", "/import-export", "/operations", "/product-sourcing", "/trade-partnerships",
     "/contact", "/jobs", "/faqs", "/#vision", "/#mission", "/#values"
   ]);
   async function ask(value) {
