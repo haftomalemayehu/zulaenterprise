@@ -14,7 +14,7 @@ const topics = {
   },
   sourcing: {
     label: "Product sourcing",
-    answer: "ZULA explores supplier options, including in China, based on buyer requirements. Share the product category and general sourcing need through the official contact channel when available. Availability and terms require confirmation.",
+    answer: "ZULA explores supplier options, including in China, based on buyer requirements. Share the product category and general sourcing need by emailing info@zulaenterprise.com. Availability and terms require confirmation.",
     links: [["Product Sourcing", "/product-sourcing"], ["Contact Us", "/contact"]],
     terms: [/\bsourc(e|es|ing)\b/i, /\bsuppliers?\b/i, /\bchina\b/i, /\bprocurement\b/i]
   },
@@ -32,13 +32,13 @@ const topics = {
   },
   quote: {
     label: "Request a quotation",
-    answer: "For a quotation, review the Contact Us page for the latest official channels. Online message submission is currently unavailable. ZULA confirms pricing and terms case by case.",
+    answer: "For a quotation, email info@zulaenterprise.com with your product category, quantity, destination and timeline. ZULA confirms pricing and terms case by case.",
     links: [["Request a quotation", "/contact#quotation"], ["Product Sourcing", "/product-sourcing"]],
     terms: [/\bquot(e|es|ation|ations|ing)\b/i, /\bpricing\b/i, /\bprice list\b/i, /\bcost estimate\b/i]
   },
   contact: {
     label: "Contact",
-    answer: "The Contact Us page shows ZULA's current contact information. Official contact details and online message delivery are being prepared. Please use only channels published on the site.",
+    answer: "Email ZULA at info@zulaenterprise.com for business enquiries. Other contact details are being prepared. Online form submission is currently unavailable.",
     links: [["Contact Us", "/contact"]],
     terms: [/\bcontact\b/i, /\bemail\b/i, /\bphone\b/i, /\baddress\b/i, /\breach you\b/i]
   },
