@@ -19,7 +19,8 @@ export async function onRequestGet({ request, env }) {
 function reply(status, payload) {
   const msg = JSON.stringify(`authorization:github:${status}:${JSON.stringify(payload)}`);
   const origin = JSON.stringify(new URL("https://zulaenterprise.com").origin);
-  const html = `<!doctype html><html><body><p>Completing sign-in…</p><script>
+  const nonce = crypto.randomUUID();
+  const html = `<!doctype html><html><body><p>Completing sign-in…</p><script nonce="${nonce}">
 (function(){
   function receive(e){ if(e.origin!==${origin}) return; window.opener.postMessage(${msg}, e.origin); window.removeEventListener("message", receive); }
   window.addEventListener("message", receive);
@@ -27,6 +28,6 @@ function reply(status, payload) {
 })();
 </script></body></html>`;
   return new Response(html, {
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Set-Cookie": "oauth_state=; Path=/api; Max-Age=0" },
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Set-Cookie": "oauth_state=; Path=/api; Max-Age=0; HttpOnly; Secure; SameSite=Lax", "Content-Security-Policy": `default-src 'none'; script-src 'nonce-${nonce}'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" },
   });
 }
