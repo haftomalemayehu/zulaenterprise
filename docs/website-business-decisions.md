@@ -22,4 +22,4 @@ Count a request once when a distributor supplies a product category, quantity or
 
 ## Launch dependencies
 
-Founder supplied zulatradingplc@gmail.com as the dedicated business email for public enquiries. Confirm mailbox access, monitoring and the named responder and backup before launch. Email links open the visitor's mail client. The public form remains disabled until secure submission and delivery are configured. Do not claim a quotation has been received through the Help Desk.
+The public enquiry address is info@zulaenterprise.com. Cloudflare Email Routing forwards it to the designated business Gmail inbox. The destination was verified and an external test was received after DNS synchronization. Confirm mailbox monitoring and the named responder and backup. Email links open the visitor's mail client. The public form remains disabled until secure submission and delivery are configured. Outbound domain mail requires a separately configured sending service. Do not claim a quotation has been received through the Help Desk.
