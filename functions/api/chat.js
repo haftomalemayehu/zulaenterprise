@@ -20,13 +20,13 @@ const topics = {
   },
   licensing: {
     label: "Business areas",
-    answer: "The specific permitted business activities are being reviewed against the relevant documents. See Operations for the latest published status.",
-    links: [["Operations", "/operations#business-scope"]],
+    answer: "Specific licensed activities will be published only after the relevant certificates and current licence status have been verified. See the Operations page for ZULA's current public business scope.",
+    links: [["Operations", "/operations"]],
     terms: [/\blicen[cs](e|es|ed|ing)\b/i, /\bpermitted\b/i, /\bbusiness areas?\b/i, /\bbeans\b/i, /\bcereals\b/i]
   },
   partnerships: {
     label: "Partnerships",
-    answer: "ZULA welcomes conversations about potential trade partnerships. The scope and terms of any opportunity require individual review.",
+    answer: "ZULA is exploring prospective trade partnerships. Specific arrangements are not currently published.",
     links: [["Trade Partnerships", "/trade-partnerships"], ["Contact Us", "/contact"]],
     terms: [/\bpartner(s|ship|ships|ing)?\b/i, /\bjoint venture\b/i, /\bprofit.sharing\b/i, /\bcommission\b/i]
   },
