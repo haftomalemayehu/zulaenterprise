@@ -308,17 +308,17 @@ class BrandWordmarkTests(unittest.TestCase):
 
 
 class ContactPlaceholdersTests(unittest.TestCase):
-    def test_contact_has_three_explicit_coming_soon_fields(self):
+    def test_contact_shows_business_email_and_pending_fields(self):
         html = (ROOT / "contact.html").read_text(encoding="utf-8")
-        for field in ("Location", "Email", "Phone"):
+        for field in ("Location", "Phone", "Fax", "P.O. Box", "Branch offices"):
             self.assertIn(f"<h3>{field}</h3><p>Coming Soon</p>", html)
-        self.assertEqual(html.count("<p>Coming Soon</p>"), 6)  # Location, Email, Phone + ToR: Fax, P.O. Box, Branch offices
+        self.assertIn('href="mailto:zulatradingplc@gmail.com"', html)
+        self.assertIn('href="mailto:zulatradingplc@gmail.com?subject=ZULA%20Quotation%20Request"', html)
         self.assertIn('<form class="contact-form"', html)
         for field in ("contact-name", "contact-email", "contact-message"):
             self.assertIn(f'id="{field}"', html)
         self.assertIn('type="submit" class="contact-form-submit" disabled', html)
         self.assertIn("the form is not accepting submissions yet", html)
-        self.assertNotIn('href="mailto:', html)
         self.assertNotIn('href="tel:', html)
     def test_contact_layout_is_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
