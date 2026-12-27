@@ -251,8 +251,8 @@ class FoundationPresentationTests(unittest.TestCase):
         self.assertIn('id="foundation"', html)
         self.assertIn('id="values"', html)
         self.assertIn("Vision, mission &amp; values.", html)
-        self.assertIn("To become one of Africa's leading holding companies.", html)
-        self.assertIn("To deliver quality products, technology, and trading services", html)
+        self.assertIn("To become one of Africa’s leading Ethiopia rooted holding companies, connecting markets through responsible trade and sustainable investment.", html)
+        self.assertIn("To connect Ethiopian buyers with quality products and sourcing opportunities through import and export, practical technology and collaboration, creating sustainable value for customers and partners.", html)
         self.assertNotIn("OUR MOTTO", html)
         for name in ("Zeal", "Unity", "Loyalty", "Abundance"):
             self.assertIn(name, html)
