@@ -4,7 +4,7 @@
   if (!toggle) return;
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/chatbot.css?v=4";
+  css.href = "/chatbot.css?v=5";
   document.head.append(css);
 
   const element = (tag, className, text) => {
@@ -20,9 +20,14 @@
   const panel = element("section", "zula-chat-panel");
   panel.id = "zula-chat-panel";
   panel.hidden = true;
-  panel.setAttribute("aria-label", "ZULA website assistant");
+  panel.setAttribute("aria-label", "ZULA Help Desk");
   const header = element("div", "zula-chat-header");
-  header.append(element("strong", "", "ZULA Help"));
+  const avatar = element("img", "zula-chat-avatar");
+  avatar.src = "/zula-help-desk.webp";
+  avatar.alt = "";
+  avatar.width = 40;
+  avatar.height = 40;
+  header.append(avatar, element("strong", "", "ZULA Help Desk"));
   const close = element("button", "zula-chat-close", "Close");
   close.type = "button";
   header.append(close);
@@ -37,7 +42,7 @@
     log.scrollTop = log.scrollHeight;
     return bubble;
   };
-  addMessage("ZULA Help", "Hello! Ask me about ZULA, trade, sourcing, partnerships or jobs.");
+  addMessage("ZULA Help Desk", "Hello! Ask me about ZULA, trade, sourcing, partnerships or jobs.");
   const suggestions = element("div", "zula-chat-suggestions");
   const form = element("form", "zula-chat-form");
   const label = element("label", "zula-chat-label", "Your question");
@@ -106,7 +111,7 @@
       const data = await response.json();
       if (typeof data.answer !== "string") throw new Error("Invalid response");
       topic = typeof data.topic === "string" ? data.topic : null;
-      const bubble = addMessage("ZULA Help", data.answer);
+      const bubble = addMessage("ZULA Help Desk", data.answer);
       if (Array.isArray(data.links)) {
         const links = element("div", "zula-chat-links");
         for (const pair of data.links) {
@@ -120,7 +125,7 @@
       }
     } catch {
       topic = null;
-      const bubble = addMessage("ZULA Help", "The assistant is unavailable right now. Please visit FAQs & Help.");
+      const bubble = addMessage("ZULA Help Desk", "The assistant is unavailable right now. Please visit FAQs & Help.");
       const link = element("a", "", "FAQs & Help");
       link.href = "/faqs";
       bubble.append(link);
