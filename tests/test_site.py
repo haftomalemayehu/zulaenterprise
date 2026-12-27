@@ -312,8 +312,8 @@ class ContactPlaceholdersTests(unittest.TestCase):
         html = (ROOT / "contact.html").read_text(encoding="utf-8")
         for field in ("Location", "Phone", "Fax", "P.O. Box", "Branch offices"):
             self.assertIn(f"<h3>{field}</h3><p>Coming Soon</p>", html)
-        self.assertIn('href="mailto:zulatradingplc@gmail.com"', html)
-        self.assertIn('href="mailto:zulatradingplc@gmail.com?subject=ZULA%20Quotation%20Request"', html)
+        self.assertIn('href="mailto:info@zulaenterprise.com"', html)
+        self.assertIn('href="mailto:info@zulaenterprise.com?subject=ZULA%20Quotation%20Request"', html)
         self.assertIn('<form class="contact-form"', html)
         for field in ("contact-name", "contact-email", "contact-message"):
             self.assertIn(f'id="{field}"', html)
