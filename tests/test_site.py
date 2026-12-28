@@ -129,8 +129,11 @@ class HierarchyTests(unittest.TestCase):
 
 class SourcingMarketTests(unittest.TestCase):
     def test_china_described_only_as_potential_sourcing_market(self):
+        # Detailed sourcing pages identify China only as a prospective market.
+        for name, qualification in (("import-export.html", "possible opportunities in China"),
+                                    ("product-sourcing.html", "potential relationships in China")):
+            self.assertIn(qualification, (ROOT / name).read_text(encoding="utf-8"), name)
         for name in ("import-export.html", "product-sourcing.html", "what-we-do.html"):
-            self.assertIn("China", (ROOT / name).read_text(encoding="utf-8"), name)
             self.assertNotIn("We currently source from China", (ROOT / name).read_text(encoding="utf-8"), name)
 
 class PublishBoundaryTests(unittest.TestCase):
@@ -221,8 +224,9 @@ class TorQuickEditsTests(unittest.TestCase):
     def test_welcome_overview_and_contact_fields(self):
         self.assertIn('id="welcome"', (ROOT / "index.html").read_text(encoding="utf-8"))
         about = (ROOT / "about.html").read_text(encoding="utf-8")
-        for anchor in ("company-overview", "approach", "rationale"):
+        for anchor in ("company-overview", "corporate-identity", "values"):
             self.assertIn(f'id="{anchor}"', about)
+        self.assertIn('href="/what-we-do"', about)
         contact = (ROOT / "contact.html").read_text(encoding="utf-8")
         for field in ("Location", "Email", "Phone", "Fax", "P.O. Box", "Branch offices"):
             self.assertIn(f"<h3>{field}</h3>", contact)
@@ -260,6 +264,22 @@ class FoundationPresentationTests(unittest.TestCase):
         for wording in ("Our name reflects four principles that guide how we work.", "Energy and commitment in pursuit of meaningful goals.", "Collaboration and shared progress.", "Trust and dependable relationships.", "Creating opportunities for enduring prosperity."):
             self.assertIn(wording, html)
             self.assertIn(wording, about)
+    def test_foundation_links_share_the_content_container(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        section = re.search(r'<section id="foundation"[^>]*>.*?</section>', html, re.S).group(0)
+        # The links must be inside the outer container but outside the values panel.
+        depth = 0
+        link_depth = None
+        for tag in re.findall(r'</?div\b[^>]*>|<p class="foundation-more">', section):
+            if tag == '<p class="foundation-more">':
+                link_depth = depth
+            else:
+                depth += -1 if tag.startswith("</") else 1
+                self.assertGreaterEqual(depth, 0)
+        self.assertEqual(link_depth, 1)
+        self.assertEqual(depth, 0)
+        self.assertIn('href="/about#corporate-identity"', section)
+        self.assertIn('href="/about#values"', section)
     def test_about_contains_fuller_foundation(self):
         html = (ROOT / "about.html").read_text(encoding="utf-8")
         self.assertIn('id="corporate-identity"', html)
@@ -322,7 +342,7 @@ class ContactPlaceholdersTests(unittest.TestCase):
         for field in ("contact-name", "contact-email", "contact-message"):
             self.assertIn(f'id="{field}"', html)
         self.assertIn('type="submit" class="contact-form-submit" disabled', html)
-        self.assertIn("the form is not accepting submissions yet", html)
+        self.assertIn("Online delivery is unavailable until configured. You can use the email link above.", html)
         self.assertNotIn('href="tel:', html)
     def test_contact_layout_is_responsive(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
